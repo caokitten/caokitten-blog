@@ -180,7 +180,7 @@ pnpm ck quote push ../quotes-edited.yaml
 pnpm ck quote list
 ```
 
-**push 会整体替换语料库，按文件顺序从 1 重新编号。** 至少保留一句非空文字。想撤销，可把原来的 ../quotes.yaml 推回去。刷新首页后点击欢迎卡的换一句按钮即可查看。桌宠的气泡由站点配置中的 phrases 单独管理。
+**push 会整体替换语料库，按文件顺序从 1 重新编号。** 至少保留一句非空文字。想撤销，可把原来的 ../quotes.yaml 推回去。刷新首页后点击欢迎卡的换一句按钮即可查看。
 
 ## 友链和 GitHub 作品
 
@@ -232,7 +232,7 @@ pnpm ck xiaoyu animation upload idle ./idle.webp
 
 状态可用 idle、happy、sleeping、reading、writing 和 thinking。页面会定期刷新状态，超过十分钟未更新时回到本地待机逻辑。动画上传支持 idle、blink、wave、happy、sleep、asleep、wake、enter。左侧扒边动画 cling 随站点素材发布。
 
-小鱼的窝和日记页面不显示浮动桌宠，其他页面都能通过桌宠进入小窝。在名片前停留 90 秒没有操作，或收到 sleeping 状态时，小鱼先播放一次 sleep，然后循环 asleep。点击熟睡的小鱼会播放 wake，随后恢复待机。系统减少动态效果时显示静态图。
+小鱼的窝和日记页面不显示浮动桌宠，其他页面的小鱼固定扒在左下角，点击直接进入小窝，不支持展开或拖动。在名片前停留 90 秒没有操作，或收到 sleeping 状态时，小鱼先播放一次 sleep，然后循环 asleep。点击熟睡的小鱼会播放 wake，随后恢复待机。系统减少动态效果时显示静态图。
 
 ### 上传和维护日记
 

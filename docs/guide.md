@@ -127,7 +127,7 @@ ck project hide repository-name
 ck project show repository-name
 ```
 
-配置支持部分字段更新。primary 为十六进制主题色或空字符串，theme 取 system、light、dark。pet 控制全站桌宠，phrases 管理气泡文案。导航 nav 使用 [路径, 显示名] 数组。联系人邮箱、QQ、微信仅显示于关于页。友链同网址重复上传时更新，pnpm friend 使用同一入口。项目任务每日同步个人资料中 GitHub 用户的公开非 Fork 仓库。失败保留快照并在下次小时检查重试。
+配置支持部分字段更新。primary 为十六进制主题色或空字符串，theme 取 system、light、dark。pet 控制全站桌宠。导航 nav 使用 [路径, 显示名] 数组。联系人邮箱、QQ、微信仅显示于关于页。友链同网址重复上传时更新，pnpm friend 使用同一入口。项目任务每日同步个人资料中 GitHub 用户的公开非 Fork 仓库。失败保留快照并在下次小时检查重试。
 
 ## 小鱼
 
@@ -147,7 +147,7 @@ ck xiaoyu status set happy "今天心情很好"
 
 日记使用 Markdown，元数据包括 title、publishedAt（带时区的 ISO 时间）、mood、weather。第一次上传后记录返回的 id，编辑同一篇时在元数据填入 id。hide 或 unpublish 隐藏，publish 重新公开，restore 仅撤销删除。名片展示 name 和 bio，可用 portrait 设置待机立绘的资源 ID。
 
-动画名称为 idle、blink、wave、happy、sleep、asleep、wake、enter。默认文件在 public/xiaoyu，pnpm sprites 从 art/keys.png 重新合成 GIF、透明 WebP 和静态素材。小鱼的窝和日记页之外的桌宠使用全身 GIF，默认左下角浮动，可拖动，刷新后复位。收起后以 cling 动画扒住左下角的左侧竖边。九组动画均为 75 帧，支持 ImageDecoder 的浏览器按 30 FPS 播放，原生 GIF 交替使用 30 和 40 毫秒帧间隔，平均 30 FPS，按屏宽显示为 88、152 或 240 像素。点击进入 /xiaoyu/。收起与气泡偏好在浏览器本地保存。窗口失焦隐藏时暂停调度，支持系统减少动画偏好。
+动画名称为 idle、blink、wave、happy、sleep、asleep、wake、enter。默认文件在 public/xiaoyu，pnpm sprites 从 art/keys.png 重新合成 GIF、透明 WebP 和静态素材。小鱼的窝和日记页之外的桌宠固定使用 cling 动画扒住屏幕左下角，不支持展开或拖动。九组动画均为 75 帧，支持 ImageDecoder 的浏览器按 30 FPS 播放，原生 GIF 交替使用 30 和 40 毫秒帧间隔，平均 30 FPS。点击进入 /xiaoyu/。窗口失焦隐藏时暂停调度，支持系统减少动画偏好。
 
 [Cortico 接收协议](cortico.md)
 

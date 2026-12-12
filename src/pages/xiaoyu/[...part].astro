@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import Pet from '../../features/Pet.svelte'
-import { diaries, profile, list, settings } from '../../server/db'
+import { diaries, profile, list } from '../../server/db'
 import { markdown } from '../../server/markdown'
 import { BookHeart, Shell, Waves, Fish } from 'lucide-astro'
 const part = Astro.params.part || ''
@@ -52,7 +52,7 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
     ) : (
       <div class="sea-grid">
         <section class="card bio">
-          <Pet client:load portrait phrases={settings().phrases} animations={animations} />
+          <Pet client:load portrait animations={animations} />
           <h2>{person.name}</h2>
           {person.bio ? <div class="prose" set:html={story.html} /> : <p>你好，欢迎来我的小窝看日记。</p>}
         </section>

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css'
 import Pet from '../features/Pet.svelte'
-import { list, settings } from '../server/db'
+import { settings } from '../server/db'
 const site = settings()
 import Search from '../features/Search.svelte'
 import {
@@ -129,11 +129,7 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
       <slot />
     </main>
     {site.pet && !/^\/xiaoyu(?:\/|$)/.test(Astro.url.pathname) && (
-      <Pet
-        client:load
-        phrases={site.phrases}
-        animations={Object.fromEntries(list('xiaoyu_animations').map((a) => [a.name, a.url]))}
-      />
+      <Pet client:load />
     )}
     <footer>
       © {new Date().getFullYear()} {site.author}
