@@ -55,9 +55,6 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
           <Pet client:load portrait phrases={settings().phrases} animations={animations} />
           <h2>{person.name}</h2>
           {person.bio ? <div class="prose" set:html={story.html} /> : <p>你好，欢迎来我的小窝看日记。</p>}
-          <p class="credit">
-            角色形象来自 <a href="https://space.bilibili.com/23315338" target="_blank" rel="noopener noreferrer">@这个刀子真甜</a>
-          </p>
         </section>
         <section class="card journal">
           <div class="flex items-center justify-between gap-2">
@@ -157,16 +154,6 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
     grid-template-columns: 31% 1fr;
     gap: 22px;
     align-items: start;
-  }
-  .credit {
-    margin-top: 16px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .credit a {
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .bio {
     text-align: center;
