@@ -136,6 +136,35 @@ try {
     assets: [img.id],
   }
   const { id } = JSON.parse(await api('diaries', input, 201))
+  const file = base + '/private.json'
+  const createPrivate = (data) => {
+    fs.writeFileSync(file, JSON.stringify(data))
+    return JSON.parse(cli('xiaoyu', 'diary', 'private', file))
+  }
+  assert.throws(() => createPrivate(input))
+  const secretEntry = { ...input, externalId: 'private-test', content: '仅管理员可读', assets: [] }
+  const first = createPrivate(secretEntry)
+  assert.equal(first.duplicate, false)
+  assert.deepEqual(createPrivate(secretEntry), { id: first.id, duplicate: true })
+  assert.throws(() => createPrivate({ ...secretEntry, title: '冲突' }))
+  const stored = JSON.parse(cli('xiaoyu', 'diary', 'list')).find((d) => d.id === first.id)
+  assert.equal(stored.hidden, true)
+  assert.equal(stored.content, secretEntry.content)
+  await api('diaries', secretEntry)
+  await get('/api/v1/xiaoyu/diaries/' + first.id, 404)
+  await get('/xiaoyu/diary/' + first.id + '/', 404)
+  for (const path of [
+    '/api/v1/xiaoyu/diaries',
+    '/xiaoyu/',
+    '/xiaoyu/diary/',
+    '/sitemap.xml',
+    '/search.json?q=仅管理员可读',
+  ]) {
+    const page = await get(path)
+    assert(!page.includes(first.id) && !page.includes(secretEntry.content))
+  }
+  cli('xiaoyu', 'diary', 'delete', first.id)
+  assert.throws(() => createPrivate(secretEntry))
   assert.equal(JSON.parse(await api('diaries', input)).id, id)
   await api('diaries', { ...input, title: '冲突' }, 409)
   await api('diaries', { ...input, content: '<script>alert(1)</script>' }, 400)

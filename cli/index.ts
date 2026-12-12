@@ -132,6 +132,10 @@ function run(cmd: string, args: string[]) {
     return
   }
   const req: RequestData = { cmd, args, yes }
+  if (cmd === 'xiaoyu diary private') {
+    req.data = parse(readFileSync(id, 'utf8'))
+    req.args = []
+  }
   if (cmd === 'post upload' || cmd === 'xiaoyu diary upload') upload(req)
   if (cmd === 'about push') req.body = readFileSync(id, 'utf8')
   else if (cmd.endsWith(' push')) req.data = parse(readFileSync(id, 'utf8'))
@@ -201,6 +205,7 @@ const commandList = [
   'xiaoyu asset upload <image>',
   'xiaoyu animation upload <name> <image>',
   'xiaoyu diary upload <file>',
+  'xiaoyu diary private <file>',
   'xiaoyu diary list',
   ...['hide', 'delete', 'restore', 'publish', 'unpublish'].map(
     (a) => 'xiaoyu diary ' + a + ' <id>',

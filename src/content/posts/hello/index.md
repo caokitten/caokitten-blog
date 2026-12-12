@@ -236,7 +236,7 @@ pnpm ck xiaoyu animation upload idle ./idle.webp
 
 ### 上传和维护日记
 
-在本机创建 diary.md。日记使用独立的时间线，上传成功后立即公开。请只写适合公开展示的内容。
+在本机创建 diary.md。普通 upload 新建的日记会立即公开。私密内容请使用下文的 private 命令。请只写适合公开展示的内容。
 
 ```markdown
 ---
@@ -265,6 +265,27 @@ pnpm ck xiaoyu diary list
 | 撤销删除 | `pnpm ck xiaoyu diary restore ID` |
 
 恢复日记不会取消之前的隐藏状态。若要公开一篇先隐藏后删除的日记，先 restore，再 publish。
+
+### 直接创建私密日记
+
+在仓库外新建 ../private-diary.yaml。每篇使用唯一的 externalId，重试时保持原标识、时间和内容不变。
+
+```yaml
+externalId: diary-20261212-01
+title: 一条个人记录
+publishedAt: "2026-12-12T20:30:00+08:00"
+content: |
+  这里可以写 Markdown。
+assets: []
+```
+
+```sh
+pnpm ck xiaoyu diary private ../private-diary.yaml
+```
+
+支持 YAML 和 JSON。写入时直接隐藏，不经过公开列表。返回 id 和 duplicate，首次创建为 false，重复提交相同记录为 true。标识与公开、已删除或内容不同的日记冲突时拒绝写入。失败时不要改用普通 upload 或 HTTP 推送。
+
+私密指不对访客展示。管理员可通过 diary list、导出和备份读取，执行 diary publish 会公开。媒体链接仍可直接访问，请勿上传敏感图片。私密文件和备份应存放在仓库外。
 
 ## 备份、导出和恢复
 

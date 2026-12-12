@@ -99,9 +99,13 @@ sudo sh deploy/init.sh
 docker compose ps
 ```
 
-`CORTICO_TOKEN` 留空时禁用集成写入。启用后，合法推送的日记会**立即公开**。本仓库包含博客侧接收接口，Cortico 扩展需独立部署。
+`CORTICO_TOKEN` 留空时禁用集成写入。启用后，通过 HTTP 新建的日记会**立即公开**。本仓库包含博客侧接收接口，Cortico 扩展需独立部署。
 
 部署前请阅读[持久化、SSH 密钥和恢复说明](docs/guide.md)。定时任务每日备份，默认保留 14 天。请另存异地副本。
+
+## 私密日记
+
+通过 SSH 管理通道运行 `pnpm ck xiaoyu diary private ../private-diary.yaml`，首次写入即隐藏。普通 `diary upload` 和 HTTP 新建仍会公开。私密记录对管理员可见，备份包含正文，媒体地址不具备私密访问控制。参见[文件格式和重试规则](docs/guide.md#直接创建私密日记)。
 
 ## 开发与验证
 
