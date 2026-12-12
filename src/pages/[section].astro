@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro'
+import { list } from '../server/db'
+const friends = list('friends'),
+  repos = list('projects').filter((r) => !r.hidden)
+import { settings } from '../server/db'
+const site = settings()
+import { ArrowUpRight, BookMarked, PawPrint, Users, Github } from 'lucide-astro'
+if (!['projects', 'friends'].includes(Astro.params.section!)) return Astro.rewrite('/404/')
+const projects = Astro.params.section === 'projects'
+const title = projects ? '作品' : '友链'
+const Icon = projects ? Github : Users
+const links: { url: string; name: string; description: string; image?: string }[] = projects
+  ? repos
+  : friends
+---
+
+<Base title={title}>
+  <div class="shelf">
+    <div class="heading">
+      <h1>
+        <Icon size={26} />
+        {title}
+      </h1>
+      {projects && (
+        <a href={site.github}>
+          @{site.author} <ArrowUpRight size={16} />
+        </a>
+      )}
+    </div>
+    <div class="tiles">
+      {links.map((item) => (
+        <a href={item.url} class="tile card" target="_blank" rel="noopener noreferrer">
+          <div class="heading">
+            {item.image ? (
+              <img src={item.image} alt="" width="54" height="54" />
+            ) : (
+              <BookMarked size={21} />
+            )}
+            <h2>{item.name}</h2>
+            <ArrowUpRight size={18} />
+          </div>
+          <p>{item.description}</p>
+          <small>{item.url}</small>
+        </a>
+      ))}
+    </div>
+    {!links.length && (
+      <div class="card blank">
+        <PawPrint size={34} />
+        <p>{projects ? '还没有可展示的公开项目。' : '这里还没有友链。'}</p>
+        {projects && <a href={site.github + '?tab=repositories'}>前往 GitHub 查看仓库 ↗</a>}
+      </div>
+    )}
+  </div>
+</Base>
+<style>
+  .shelf {
+    max-width: 1000px;
+    margin: auto;
+  }
+  .heading,
+  .heading a,
+  h1,
+  .blank,
+  .tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .shelf > .heading {
+    justify-content: space-between;
+    padding: 12px 0 24px;
+  }
+  .heading a,
+  .blank a,
+  small,
+  .heading :global(svg) {
+    color: var(--link);
+  }
+  .heading :global(svg) {
+    flex: none;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 20px;
+  }
+  .tile,
+  .blank {
+    flex-direction: column;
+  }
+  .blank {
+    padding: 60px 16px;
+    color: var(--muted);
+  }
+  .tile {
+    align-items: stretch;
+    transition: transform 0.2s;
+  }
+  .tile:hover {
+    transform: translateY(-3px);
+  }
+  h2 {
+    font-size: 19px;
+    flex: 1;
+  }
+  img {
+    border-radius: 15px;
+  }
+  small {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+</style>

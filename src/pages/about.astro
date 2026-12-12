@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro'
+import Contacts from '../components/sidebar/Contacts.astro'
+import { get, settings } from '../server/db'
+import { markdown } from '../server/markdown'
+const { html } = await markdown(get<string>('pages', 'about') || '')
+
+const site = settings()
+import { BookOpen } from 'lucide-astro'
+---
+
+<Base title="关于">
+  <article class="reading card">
+    <div class="file">
+      <BookOpen size={18} /> {site.author} <span>/</span> README.md
+    </div>
+    <img class="portrait" width="90" height="90" src={site.avatar} alt={site.author} />
+    <div class="prose">
+      <Fragment set:html={html} />
+    </div>
+    <section class="reach">
+      <h2>联系我</h2>
+      <Contacts showDetails />
+    </section>
+  </article>
+</Base>
+<style>
+  .file,
+  .reach {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .file {
+    font:
+      14px 'JetBrains Mono',
+      monospace;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--link);
+  }
+  .file span {
+    color: var(--muted);
+  }
+  .portrait {
+    float: right;
+    margin: 25px 0 15px 18px;
+    border-radius: 20px;
+  }
+  .reach {
+    clear: both;
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    margin-top: 28px;
+    align-items: start;
+  }
+  .reach :global(.contacts) {
+    width: 100%;
+  }
+  @media (max-width: 600px) {
+    .portrait {
+      width: 62px;
+    }
+    .reach {
+      display: grid;
+      gap: 14px;
+    }
+    .file {
+      font-size: 12px;
+    }
+  }
+</style>

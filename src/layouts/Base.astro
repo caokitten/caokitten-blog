@@ -1,0 +1,216 @@
+---
+import '../styles/global.css'
+import Pet from '../features/Pet.svelte'
+import { list, settings } from '../server/db'
+const site = settings()
+import Search from '../features/Search.svelte'
+import {
+  Search as Lens,
+  Palette,
+  Sun,
+  Moon,
+  Menu,
+  PawPrint,
+  House,
+  Archive,
+  Layers,
+  Link,
+  UserRound,
+} from 'lucide-astro'
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+}
+const { title, description = site.intro, image = site.avatar } = Astro.props
+const fullTitle = title ? title + ' · ' + site.title : site.title
+const url = new URL(Astro.url.pathname, process.env.SITE_URL || Astro.site)
+const icons = [House, Archive, Layers, Link, UserRound]
+const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/'))?.[0] ?? ''
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href={site.logo} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, process.env.SITE_URL || Astro.site)} />
+    <meta property="og:type" content={url.pathname.startsWith('/posts/') ? 'article' : 'website'} />
+    <script is:inline define:vars={{ initial: site.theme, primary: site.primary }}>
+      const root = document.documentElement
+      const media = matchMedia('(prefers-color-scheme:dark)')
+      function updateTheme() {
+        const mode = localStorage.theme || initial
+        root.dataset.theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode
+      }
+      updateTheme()
+      root.dataset.primary = primary
+      if (/^#[0-9a-f]{6}$/i.test(localStorage.brand || primary)) {
+        root.dataset.custom = 'true'
+        root.style.setProperty('--brand', localStorage.brand || primary)
+      }
+      media.onchange = updateTheme
+    </script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap bar flex items-center justify-between">
+        <a href="/" class="brand flex items-center gap-2">
+          <img src={site.logo} width="39" height="36" alt="" />
+          {site.title}
+        </a>
+        <nav aria-label="主菜单">
+          {site.nav.map(([key, label]) => {
+            const Icon =
+              icons[['', 'archive', 'projects', 'friends', 'about'].indexOf(key)] || PawPrint
+            return (
+              <a
+                href={'/' + (key ? key + '/' : '')}
+                aria-current={current === key ? 'page' : undefined}
+              >
+                <Icon size={17} />
+                {label}
+              </a>
+            )
+          })}
+          <a class="fish-nav" href="/xiaoyu/">
+            <PawPrint size={17} />
+            小鱼的窝
+          </a>
+        </nav>
+        <div class="actions flex items-center gap-2">
+          <button id="lens" aria-label="搜索" title="搜索 (/)" aria-keyshortcuts="/">
+            <Lens size={21} />
+          </button>
+          <button popovertarget="colors" aria-label="主题颜色" title="主题颜色">
+            <Palette size={21} />
+          </button>
+          <button
+            id="theme"
+            aria-label="切换明暗主题"
+            title="切换明暗主题，Shift + 点击恢复跟随系统"
+          >
+            <Sun class="day" size={22} />
+            <Moon class="night" size={21} />
+          </button>
+          <button id="menu" aria-label="菜单" aria-expanded="false">
+            <Menu />
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="colors" popover="auto" class="card">
+      <div class="flex justify-between items-center">
+        <strong>主题颜色</strong>
+        <button id="reset-color">恢复默认</button>
+      </div>
+      <div class="flex justify-between my-4">
+        {['#729bc3', '#8073d1', '#cf6894', '#df8844', '#359b83', '#447acb'].map((color) => (
+          <button
+            aria-label={'选用 ' + color}
+            style={{ background: color }}
+            data-color={color}
+          ></button>
+        ))}
+      </div>
+      <label class="flex justify-between items-center">
+        自定义 <output id="hex"></output>
+        <input type="color" id="color" aria-label="自定义颜色" />
+      </label>
+    </div>
+    <main class="wrap">
+      <slot />
+    </main>
+    {site.pet && !/^\/xiaoyu(?:\/|$)/.test(Astro.url.pathname) && (
+      <Pet
+        client:load
+        phrases={site.phrases}
+        animations={Object.fromEntries(list('xiaoyu_animations').map((a) => [a.name, a.url]))}
+      />
+    )}
+    <footer>
+      © {new Date().getFullYear()} {site.author}
+    </footer>
+    <a id="back" href="#top" aria-label="返回顶部" hidden>
+      <PawPrint size={22} />
+    </a>
+    <Search client:load />
+    <script>
+      function shortcut(e: KeyboardEvent) {
+        if (
+          e.key !== '/' ||
+          e.defaultPrevented ||
+          e.isComposing ||
+          e.ctrlKey ||
+          e.altKey ||
+          e.metaKey ||
+          e.repeat ||
+          document.querySelector('dialog[open]')
+        )
+          return
+        if (
+          e.target instanceof HTMLElement &&
+          (e.target.isContentEditable || e.target.closest('input,textarea,select,[role=textbox]'))
+        )
+          return
+        e.preventDefault()
+        document.querySelector<HTMLElement>('#colors:popover-open')?.hidePopover()
+        document.getElementById('lens')!.click()
+      }
+      window.addEventListener('keydown', shortcut)
+      const lens = document.getElementById('lens')!
+      lens.addEventListener('click', () => {
+        if (!lens.dataset.ready) lens.dataset.pending = '1'
+      })
+      const picker = document.querySelector<HTMLInputElement>('#color')!
+      const root = document.documentElement
+      const show = (value: string) => {
+        picker.value = value
+        document.querySelector('#hex')!.textContent = value
+      }
+      show(root.style.getPropertyValue('--brand') || '#729bc3')
+      function choose(value: string) {
+        root.dataset.custom = 'true'
+        root.style.setProperty('--brand', value)
+        localStorage.brand = value
+        show(value)
+      }
+      picker.oninput = () => choose(picker.value)
+      document
+        .querySelectorAll<HTMLButtonElement>('[data-color]')
+        .forEach((btn) => (btn.onclick = () => choose(btn.dataset.color!)))
+      document.querySelector('#reset-color')!.addEventListener('click', () => {
+        delete root.dataset.custom
+        root.style.removeProperty('--brand')
+        if (root.dataset.primary) choose(root.dataset.primary)
+        localStorage.removeItem('brand')
+        show(root.dataset.primary || '#729bc3')
+      })
+      const menu = document.querySelector('#menu')!
+      const nav = document.querySelector('nav')!
+      menu.addEventListener('click', () =>
+        menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))),
+      )
+      document.querySelector<HTMLButtonElement>('#theme')!.addEventListener('click', (event) => {
+        const root = document.documentElement
+        if (event.shiftKey) {
+          localStorage.theme = 'system'
+          root.dataset.theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'
+          return
+        }
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+        root.dataset.theme = next
+        localStorage.theme = next
+      })
+      const back = document.getElementById('back')!
+      addEventListener('scroll', () => (back.hidden = scrollY < 400))
+    </script>
+  </body>
+</html>

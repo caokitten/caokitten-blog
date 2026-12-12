@@ -1,0 +1,58 @@
+{
+  "name": "caokitten-blog",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=24.12.0" },
+  "packageManager": "pnpm@12.14.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server/seed.ts && astro dev",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "pnpm build && node scripts/integration.mjs",
+    "sprites": "node scripts/sprites.mjs",
+    "check": "astro check",
+    "friend": "node cli/index.ts friend",
+    "sync-projects": "node cli/index.ts project sync",
+    "build": "astro build",
+    "preview": "node src/server/seed.ts && node dist/server/entry.mjs",
+    "new-post": "node scripts/new-post.mjs",
+    "migrate": "node src/server/seed.ts",
+    "ck": "node cli/index.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.5",
+    "@astrojs/svelte": "^7",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/noto-sans-sc": "^5",
+    "@fontsource/jetbrains-mono": "^5",
+    "@tailwindcss/vite": "^4",
+    "astro": "^5.16.0",
+    "commander": "^14.0.3",
+    "drizzle-orm": "~0.45.4",
+    "fflate": "~0.8.4",
+    "lucide-astro": "^0.556.0",
+    "markdown-it": "^14.3.3",
+    "markdown-it-anchor": "^9.2.1",
+    "sharp": "^0.34",
+    "shiki": "^3.23.0",
+    "svelte": "^5",
+    "tailwindcss": "^4",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.19.5",
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.55",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-svelte": "^4.2.0",
+    "typescript": "^5"
+  },
+  "bin": {
+    "ck": "cli/index.ts"
+  }
+}

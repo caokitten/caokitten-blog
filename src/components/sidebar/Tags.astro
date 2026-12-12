@@ -1,0 +1,18 @@
+---
+import { index, tagPath } from '../../utils/posts'
+const { tags } = index()
+import { Tags } from 'lucide-astro'
+---
+
+<section class="card" id="tags">
+  <h3>
+    <Tags size={19} />
+    标签云
+  </h3>
+  <div class="chips flex flex-wrap gap-2">
+    {tags.map((t) => (
+      <a href={tagPath(t)}># {t}</a>
+    ))}
+    {!tags.length && '暂时还没有标签'}
+  </div>
+</section>

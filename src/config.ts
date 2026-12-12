@@ -1,0 +1,23 @@
+export const site = {
+  title: 'caokitten的小窝',
+  author: 'caokitten',
+  avatar: '/caokitten.jpg',
+  intro: '记录代码与生活，收藏平凡日子里的小确幸。',
+  signature: '写点代码，养点好奇心。',
+  note: '正在慢慢布置这个小窝，欢迎来坐坐呀～',
+  github: 'https://github.com/caokitten',
+  bilibili: '',
+  email: '',
+  qq: '',
+  wechat: '',
+  theme: 'system' as 'light' | 'dark' | 'system',
+  categories: ['技术', '生活', '随笔'],
+  pageSize: 8,
+  nav: [
+    ['', '首页'],
+    ['archive', '归档'],
+    ['projects', '作品'],
+    ['friends', '友链'],
+    ['about', '关于'],
+  ],
+}

@@ -1,0 +1,120 @@
+---
+import { settings } from '../../server/db'
+const site = settings()
+import { Github, TvMinimalPlay, Copy, Check } from 'lucide-astro'
+interface Props {
+  showDetails?: boolean
+}
+const { showDetails = false } = Astro.props
+---
+
+<div class="contacts">
+  <div class="social flex justify-center gap-2 flex-wrap">
+    <a href={site.github} target="_blank" rel="noopener noreferrer">
+      <Github size={17} />
+      GitHub
+    </a>
+    {site.bilibili && (
+      <a href={site.bilibili} target="_blank" rel="noopener noreferrer">
+        <TvMinimalPlay size={17} />
+        Bilibili
+      </a>
+    )}
+  </div>
+  {showDetails && (site.email || site.qq || site.wechat) && (
+    <>
+      <dl>
+        {[
+          ['邮箱', site.email],
+          ['QQ', site.qq],
+          ['微信', site.wechat],
+        ]
+          .filter(([, value]) => value)
+          .map(([label, value]) => (
+            <div class="row">
+              <dt>{label}</dt>
+              <dd>{label === '邮箱' ? <a href={'mailto:' + value}>{value}</a> : value}</dd>
+              <button
+                type="button"
+                data-copy={value}
+                aria-label={'复制' + label}
+                title={'复制' + label}
+              >
+                <Copy size={14} />
+                <Check size={15} class="done" />
+              </button>
+            </div>
+          ))}
+      </dl>
+      <span class="sr-only" role="status"></span>
+    </>
+  )}
+</div>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const status = button.closest('.contacts')!.querySelector('[role=status]')!
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!)
+        button.classList.add('copied')
+        status.textContent = '已复制'
+        setTimeout(() => {
+          button.classList.remove('copied')
+          status.textContent = ''
+        }, 1600)
+      } catch {
+        window.prompt('请手动复制', button.dataset.copy)
+      }
+    }
+  }
+</script>
+<style>
+  .contacts {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  dl {
+    border-top: 1px dashed var(--rule);
+    margin-top: 17px;
+    padding-top: 10px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 32px 1fr 26px;
+    align-items: center;
+    gap: 4px;
+    text-align: left;
+    font-size: 13px;
+    min-height: 32px;
+  }
+  dt,
+  button {
+    color: var(--muted);
+  }
+  dd {
+    user-select: all;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    height: 30px;
+  }
+  button:hover,
+  .copied {
+    color: var(--link);
+  }
+  button :global(.done),
+  .copied :global(svg:first-child) {
+    display: none;
+  }
+  .copied :global(.done) {
+    display: block;
+  }
+  @media (max-width: 900px) {
+    .contacts {
+      grid-column: 1/-1;
+      width: 100%;
+      margin-top: 16px;
+    }
+  }
+</style>

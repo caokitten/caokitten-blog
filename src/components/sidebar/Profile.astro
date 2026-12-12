@@ -1,0 +1,27 @@
+---
+import { settings } from '../../server/db'
+const site = settings()
+import { index } from '../../utils/posts'
+const { categories, posts, tags } = index()
+import Contacts from './Contacts.astro'
+---
+
+<section class="profile card text-center">
+  <a href="/about/">
+    <img src={site.avatar} alt={site.author} width="94" height="94" />
+    <h2>{site.author}</h2>
+  </a>
+  <p>{site.signature}</p>
+  <div class="stats flex">
+    <a href="/archive/">
+      <b>{posts.length}</b>文章
+    </a>
+    <a href="/archive/#categories">
+      <b>{categories.length}</b>分类
+    </a>
+    <a href="/archive/#tags">
+      <b>{tags.length}</b>标签
+    </a>
+  </div>
+  <Contacts />
+</section>

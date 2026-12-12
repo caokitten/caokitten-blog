@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro'
+import Hero from '../components/home/Hero.astro'
+import Profile from '../components/sidebar/Profile.astro'
+import Tags from '../components/sidebar/Tags.astro'
+import Note from '../components/sidebar/Note.astro'
+import PostCard from '../components/blog/PostCard.astro'
+import { BookOpen, PawPrint, ChevronLeft, ChevronRight } from 'lucide-astro'
+import { index, categoryPath } from '../utils/posts'
+const { posts, categories, tags } = index()
+import { settings } from '../server/db'
+const site = settings()
+const route = Astro.params.route || ''
+const match = /^(?:(tags|categories)\/([^/]+)\/)?(?:page\/([1-9]\d*)\/)?$/.exec(
+  route ? route.replace(/\/$/, '') + '/' : '',
+)
+if (!match) return Astro.rewrite('/404/')
+const [, type, name, num] = match
+const cat = type === 'categories' ? name : ''
+const tag = type === 'tags' ? name : ''
+if ((cat && !categories.includes(cat)) || (tag && !tags.includes(tag)))
+  return Astro.rewrite('/404/')
+const filtered = posts
+  .filter((p) => (!cat || p.data.category === cat) && (!tag || p.data.tags.includes(tag)))
+  .sort((a, b) => +b.data.pinned - +a.data.pinned)
+const total = Math.max(1, Math.ceil(filtered.length / site.pageSize)),
+  page = Number(num || 1)
+if (page > total) return Astro.rewrite('/404/')
+const items = filtered.slice((page - 1) * site.pageSize, page * site.pageSize)
+const prefix = type ? type + '/' + encodeURIComponent(name) + '/' : ''
+const link = (n: number) => '/' + prefix + (n === 1 ? '' : 'page/' + n + '/')
+---
+
+<Base title={[tag && '# ' + tag, cat, page > 1 && '第 ' + page + ' 页'].filter(Boolean).join(' ')}>
+  <Hero />
+  <div class="columns-blog">
+    <section class="min-w-0">
+      <div class="filters flex justify-between items-center flex-wrap">
+        <h2>
+          <BookOpen size={23} />
+          {tag ? '# ' + tag : '最新文章'}
+        </h2>
+        <div class="flex flex-wrap">
+          {['', ...categories].map((c) => (
+            <a href={categoryPath(c)} aria-current={!tag && cat === c ? 'page' : undefined}>
+              {c || '全部'}
+            </a>
+          ))}
+        </div>
+      </div>
+      {items.map((p) => (
+        <PostCard p={p} />
+      ))}
+      {!items.length && (
+        <div class="card text-center">
+          <PawPrint class="mx-auto mb-3" />
+          这里还没有文章，去<a href="/">首页</a>看看吧。
+        </div>
+      )}
+      {total > 1 && (
+        <div class="pages flex justify-center gap-2 flex-wrap">
+          {page > 1 && (
+            <a aria-label="上一页" href={link(page - 1)}>
+              <ChevronLeft />
+            </a>
+          )}
+          {Array.from({ length: total }, (_, i) => (
+            <a href={link(i + 1)} aria-current={page === i + 1 ? 'page' : undefined}>
+              {i + 1}
+            </a>
+          ))}
+          {page < total && (
+            <a aria-label="下一页" href={link(page + 1)}>
+              <ChevronRight />
+            </a>
+          )}
+        </div>
+      )}
+    </section>
+    <aside>
+      <Profile />
+      <Note />
+      <Tags />
+    </aside>
+  </div>
+</Base>

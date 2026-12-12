@@ -1,0 +1,14 @@
+---
+import { settings } from '../../server/db'
+const site = settings()
+import { NotebookPen, PawPrint } from 'lucide-astro'
+---
+
+<section class="card note">
+  <h3>
+    <NotebookPen size={19} />
+    小纸条
+  </h3>
+  <p>{site.note}</p>
+  <PawPrint class="print" size={32} />
+</section>

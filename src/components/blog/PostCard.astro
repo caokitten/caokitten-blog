@@ -1,0 +1,51 @@
+---
+import { Clock3, CalendarDays, Folder, Pin } from 'lucide-astro'
+import { stamp, path, minutes, categoryPath, tagPath, type Post } from '../../utils/posts'
+interface Props {
+  p: Post
+}
+const { p } = Astro.props
+const d = p.data
+---
+
+<article class="card entry flex items-center justify-between">
+  <div class="min-w-0">
+    <h2>
+      {d.pinned && (
+        <span class="pin">
+          <Pin size={13} />
+          置顶
+        </span>
+      )}
+      <a href={path(p)}>
+        {d.draft ? '[草稿] ' : ''}
+        {d.title}
+      </a>
+    </h2>
+    <p class="line-clamp-2">{d.description}</p>
+    <div class="meta flex items-center flex-wrap">
+      <time>
+        <CalendarDays />
+        {stamp(p)}
+      </time>
+      <a href={categoryPath(d.category)}>
+        <Folder />
+        {d.category}
+      </a>
+      <span>
+        <Clock3 />
+        {minutes(p)} 分钟
+      </span>
+    </div>
+    <div class="chips flex flex-wrap gap-2">
+      {d.tags.map((t) => (
+        <a href={tagPath(t)}># {t}</a>
+      ))}
+    </div>
+  </div>
+  {d.image && (
+    <a class="cover" href={path(p)} tabindex="-1" aria-hidden="true">
+      <img loading="lazy" src={d.image} alt="" width={510} height={340} />
+    </a>
+  )}
+</article>

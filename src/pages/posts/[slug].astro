@@ -1,0 +1,80 @@
+---
+import { markdown } from '../../server/markdown'
+import Base from '../../layouts/Base.astro'
+import { index, path, minutes, stamp, categoryPath, tagPath } from '../../utils/posts'
+const { posts } = index()
+const i = posts.findIndex((p) => p.id === Astro.params.slug)
+if (i === -1) return Astro.rewrite('/404/')
+const p = posts[i],
+  d = p.data
+const { html, headings } = await markdown(p.body)
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
+---
+
+<Base title={d.title} description={d.description} image={d.image}>
+  <div id="progress"></div>
+  <div class="columns-blog">
+    <article class="card reading w-full min-w-0">
+      <div>
+        <h1>{d.title}</h1>
+        <div class="meta flex flex-wrap">
+          <time>{stamp(p)}</time>
+          <a href={categoryPath(d.category)}>{d.category}</a>
+          <span>{minutes(p)} 分钟</span>
+          {d.tags.map((t) => (
+            <a href={tagPath(t)}># {t}</a>
+          ))}
+        </div>
+        <div class="prose">
+          <Fragment set:html={html} />
+        </div>
+      </div>
+      <div class="mt-10 flex justify-between gap-5">
+        {posts[i + 1] && <a href={path(posts[i + 1])}>上一篇 · {posts[i + 1].data.title}</a>}
+        {posts[i - 1] && (
+          <a class="ml-auto" href={path(posts[i - 1])}>
+            下一篇 · {posts[i - 1].data.title}
+          </a>
+        )}
+      </div>
+    </article>
+    <section class="toc card">
+      <h3>文章目录</h3>
+      {toc.map((h) => (
+        <a class:list={[h.depth === 3 && 'pl-4']} href={'#' + h.slug}>
+          {h.text}
+        </a>
+      ))}
+      <a href="/archive/">查看全部文章 →</a>
+    </section>
+  </div>
+  <script>
+    const bar = document.getElementById('progress')!
+    const update = () =>
+      (bar.style.width =
+        100 *
+          Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) +
+        '%')
+    update()
+    addEventListener('scroll', update)
+    addEventListener('resize', update)
+    for (const pre of document.querySelectorAll('.prose pre')) {
+      const wrapper = document.createElement('div')
+      wrapper.className = 'code'
+      pre.replaceWith(wrapper)
+      const button = document.createElement('button')
+
+      button.textContent = '复制代码'
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || '')
+          button.textContent = '已复制'
+        } catch {
+          button.textContent = '请手动复制'
+        }
+        setTimeout(() => (button.textContent = '复制代码'), 1800)
+      }
+      wrapper.append(button, pre)
+    }
+  </script>
+</Base>

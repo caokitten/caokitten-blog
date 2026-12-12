@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro'
+import Tags from '../components/sidebar/Tags.astro'
+import { index, path, stamp, categoryPath } from '../utils/posts'
+const { posts, categories } = index()
+const months = [...new Set(posts.map((p) => stamp(p).slice(0, 7)))]
+---
+
+<Base title="归档">
+  <div class="columns-blog">
+    <section class="card reading w-full archive">
+      <h1>文章归档</h1>
+      <p>共 {posts.length} 篇文章</p>
+      {months.map((m) => (
+        <section class="mt-8">
+          <h2>{m.replace('-', ' 年 ')} 月</h2>
+          {posts
+            .filter((p) => stamp(p).startsWith(m))
+            .map((p) => (
+              <a href={path(p)}>
+                <time class="mr-5 opacity-75">{stamp(p).slice(5)}</time>
+                {p.data.title}
+              </a>
+            ))}
+        </section>
+      ))}
+    </section>
+    <aside>
+      <section class="card" id="categories">
+        <h3>分类</h3>
+        <div class="chips flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <a href={categoryPath(c)}>{c}</a>
+          ))}
+        </div>
+      </section>
+      <Tags />
+    </aside>
+  </div>
+</Base>

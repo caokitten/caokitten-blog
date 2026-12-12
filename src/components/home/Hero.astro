@@ -1,0 +1,35 @@
+---
+import { settings } from '../../server/db'
+const site = settings()
+import { list } from '../../server/db'
+const quotes = list('quotes').map((q) => q.text)
+if (!quotes.length) quotes.push(site.signature)
+import { RefreshCw, Sparkles, PawPrint } from 'lucide-astro'
+---
+
+<section class="hero card">
+  <div class="scene day" style={{ backgroundImage: 'url(' + site.day + ')' }}></div>
+  <div class="scene night" style={{ backgroundImage: 'url(' + site.night + ')' }}></div>
+  <div class="relative">
+    <h1>
+      {site.greeting} <PawPrint class="paw" />
+    </h1>
+    <p>{site.intro}</p>
+    <button class="flex gap-2 items-center" title="换一句" data-quotes={JSON.stringify(quotes)}>
+      <Sparkles size={17} />
+      <span>{quotes[0]}</span>
+      <RefreshCw size={13} />
+    </button>
+  </div>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-quotes]')!
+  const quotes: string[] = JSON.parse(button.dataset.quotes!)
+  let i = Math.floor(Math.random() * quotes.length)
+  const show = () => (button.querySelector('span')!.textContent = quotes[i])
+  show()
+  button.onclick = () => {
+    i = (i + 1) % quotes.length
+    show()
+  }
+</script>
