@@ -199,6 +199,7 @@ const commandList = [
   'friend remove <url>',
   'project list',
   'project sync',
+  'project describe <name> <text>',
   'project hide <name>',
   'project show <name>',
   'xiaoyu status set <state> [text]',

@@ -247,15 +247,28 @@ export async function manage(r: RequestData): Promise<any> {
         new URL(settings().github).pathname.replace(/^\/|\/$/g, ''),
       )
       return tx(() => {
-        const hidden = new Set(
-          list('projects')
-            .filter((x) => x.hidden)
-            .map((x) => x.name),
-        )
+        const previous = new Map(list('projects').map((x) => [x.url, x]))
         db.exec('DELETE FROM projects')
-        for (const repo of data)
-          set('projects', repo.name, { ...repo, hidden: hidden.has(repo.name) })
+        for (const repo of data) {
+          const old = previous.get(repo.url)
+          set('projects', repo.name, {
+            ...repo,
+            hidden: !!old?.hidden,
+            ...(old?.customDescription && {
+              customDescription: old.customDescription,
+              description: old.customDescription,
+            }),
+          })
+        }
         return data.length
+      })
+    }
+    case 'project describe': {
+      const text = z.string().trim().min(1).max(500).parse(arg)
+      return tx(() => {
+        const repo = required(get<Record<string, unknown>>('projects', id))
+        set('projects', id, { ...repo, description: text, customDescription: text })
+        return id
       })
     }
     case 'project hide':
