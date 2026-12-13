@@ -1,3 +1,19 @@
+const mathSizes = new ResizeObserver((entries) => {
+  const formulas = new Set<HTMLElement>()
+  for (const { target } of entries) {
+    const formula = target.closest<HTMLElement>('span.equation')
+    if (formula) formulas.add(formula)
+  }
+  for (const formula of formulas) {
+    const math = formula.firstElementChild!
+    formula.classList.toggle('wide', math.clientWidth > formula.clientWidth)
+  }
+})
+for (const math of document.querySelectorAll('.prose span.equation > .katex')) {
+  mathSizes.observe(math)
+  mathSizes.observe(math.parentElement!)
+}
+
 for (const el of document.querySelectorAll<HTMLElement>('.prose [data-tex], .pictures img')) {
   el.tabIndex = 0
   el.setAttribute('role', 'button')

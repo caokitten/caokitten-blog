@@ -115,8 +115,18 @@
 .prose span.equation {
   display: inline-block;
   vertical-align: middle;
+  width: max-content;
   max-width: 100%;
-  overflow: auto;
+}
+/* KaTeX scripts can extend beyond their layout box without needing a scrollport. */
+.prose span.equation > .katex {
+  display: inline-block;
+  width: max-content;
+}
+.prose span.equation.wide {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25em;
 }
 .prose .equation.copied:before {
   content: '已复制';
