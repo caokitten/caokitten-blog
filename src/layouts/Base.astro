@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css'
+import 'katex/dist/katex.min.css'
+import '../styles/writing.css'
 import Pet from '../features/Pet.svelte'
 import { settings } from '../server/db'
 const site = settings()
@@ -128,9 +130,7 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
     <main class="wrap">
       <slot />
     </main>
-    {site.pet && !/^\/xiaoyu(?:\/|$)/.test(Astro.url.pathname) && (
-      <Pet client:load />
-    )}
+    {site.pet && !/^\/xiaoyu(?:\/|$)/.test(Astro.url.pathname) && <Pet client:load />}
     <footer>
       © {new Date().getFullYear()} {site.author}
     </footer>
@@ -208,5 +208,19 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
       const back = document.getElementById('back')!
       addEventListener('scroll', () => (back.hidden = scrollY < 400))
     </script>
+    <script>
+      import '../features/reading'
+    </script>
+    {process.env.CK_PREVIEW_REV && <script
+      is:inline
+      define:vars={{ revision: process.env.CK_PREVIEW_REV }}
+    >
+      setInterval(async () => {
+        try {
+          const r = await fetch('/__ck_revision')
+          if (r.ok && (await r.text()) !== revision) location.reload()
+        } catch {}
+      }, 1200)
+    </script>}
   </body>
 </html>

@@ -1,3 +1,4 @@
+import { mapImages } from '../src/server/writing.ts'
 import { readFileSync } from 'node:fs'
 import { zipSync } from 'fflate'
 import { z } from 'zod'
@@ -124,7 +125,7 @@ export async function manage(r: RequestData): Promise<any> {
       for (const [ref, bytes] of Object.entries(r.images || {})) {
         const file = await storeImage(Buffer.from(bytes, 'base64'), diary ? 'xiaoyu' : 'posts')
         if (data.image === ref) data.image = file.url
-        body = body.replaceAll('](' + ref + ')', '](' + file.url + ')')
+        body = mapImages(body, (src) => (src === ref ? file.url : src))
       }
       if (diary) {
         const old = data.id ? required(get<Diary>('xiaoyu_diaries', data.id)) : undefined

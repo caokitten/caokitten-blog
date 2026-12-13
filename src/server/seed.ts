@@ -1,3 +1,4 @@
+import { mapImages } from './writing.ts'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { defaults, get, set, tx } from './db.ts'
@@ -12,7 +13,16 @@ export async function seed() {
     const { data, body } = parseMd(readFileSync(join(base, id, 'index.md'), 'utf8'))
     if (data.image)
       data.image = (await storeImage(readFileSync(join(base, id, data.image)), 'posts')).url
-    posts.push({ id, data, body, version: 0 })
+    const resources = new Map<string, string>()
+    mapImages(body, (ref) => {
+      resources.set(ref, ref)
+      return ref
+    })
+    for (const ref of resources.keys()) {
+      if (!/^\.\/images\/[\w.-]+\.(?:png|webp|jpe?g|gif)$/i.test(ref)) continue
+      resources.set(ref, (await storeImage(readFileSync(join(base, id, ref)), 'posts')).url)
+    }
+    posts.push({ id, data, body: mapImages(body, (ref) => resources.get(ref)!), version: 0 })
   }
   tx(() => {
     if (get('settings')) return

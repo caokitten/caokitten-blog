@@ -1,0 +1,16 @@
+flowchart TB
+ subgraph SAVE[变更前]
+ direction LR
+ A(创建快照) --> B(记录编号)
+ B --> C(离线存档)
+ end
+ subgraph CHECK[验证与恢复]
+ direction LR
+ D(提交修改) --> E{回读正确?}
+ E -->|是| F(完成)
+ E -->|否| G(核对授权)
+ G --> H(按范围回退)
+ end
+ SAVE --> CHECK
+ style G fill:#fff2dd,stroke:#d09448
+ style F fill:#dcf4ec,stroke:#58a798

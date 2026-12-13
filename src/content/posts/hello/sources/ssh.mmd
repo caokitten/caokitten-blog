@@ -1,0 +1,14 @@
+flowchart TB
+ subgraph PC[写作电脑]
+ direction LR
+ A(检查稿件) --> B(ck 打包请求)
+ end
+ subgraph HOST[博客服务器]
+ direction LR
+ C(管理入口) --> D{版本一致?}
+ D -->|是| E(保存更新)
+ D -->|否| F(重新合并)
+ end
+ PC -->|SSH 密钥| HOST
+ style F fill:#fff2dd,stroke:#d09448
+ style E fill:#dcf4ec,stroke:#58a798

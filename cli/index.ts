@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { mapImages } from '../src/server/writing.ts'
 import { Command } from 'commander'
 import { spawnSync } from 'node:child_process'
 import { homedir } from 'node:os'
@@ -92,10 +93,11 @@ function upload(req: RequestData) {
     if (!Number.isSafeInteger(req.version)) throw Error('版本号无效')
   }
   req.images = {}
-  const refs = [
-    data.image,
-    ...Array.from(req.body.matchAll(/!\[[^\]\n]*\]\(([^)\n]+)\)/g), (m) => m[1]),
-  ]
+  const refs: string[] = [data.image]
+  mapImages(req.body, (ref) => {
+    refs.push(ref)
+    return ref
+  })
   for (const ref of new Set<string>(refs)) {
     if (!ref || /^\/media\/[a-f0-9]{64}$/.test(ref)) continue
     const path = realpathSync(resolve(base, decodeURIComponent(ref)))
@@ -216,6 +218,19 @@ const commandList = [
   'backup download [name]',
   'backup restore <name>',
 ]
+for (const mode of ['preview', 'lint'])
+  program
+    .command(mode + ' <files...>')
+    .description('仅本机 · ' + (mode === 'preview' ? '隔离预览' : '检查文稿'))
+    .action((files: string[]) => {
+      const result = spawnSync(
+        process.execPath,
+        ['cli/writing.ts', mode, ...files.map((file) => resolve(file))],
+        { cwd: project, stdio: 'inherit' },
+      )
+      if (result.error) throw result.error
+      process.exitCode = result.status ?? 1
+    })
 for (const spec of commandList) {
   const cmd = spec.split(/ [<\[]/)[0]
   let node = program

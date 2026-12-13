@@ -1,4 +1,5 @@
 ---
+import { readable } from '../../server/writing'
 import { Clock3, CalendarDays, Folder, Pin } from 'lucide-astro'
 import { stamp, path, minutes, categoryPath, tagPath, type Post } from '../../utils/posts'
 interface Props {
@@ -22,7 +23,7 @@ const d = p.data
         {d.title}
       </a>
     </h2>
-    <p class="line-clamp-2">{d.description}</p>
+    <p class="line-clamp-2">{readable(d.description)}</p>
     <div class="meta flex items-center flex-wrap">
       <time>
         <CalendarDays />

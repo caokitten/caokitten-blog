@@ -1,4 +1,6 @@
 ---
+import { theme, readable } from '../../server/writing'
+
 import { markdown } from '../../server/markdown'
 import Base from '../../layouts/Base.astro'
 import { index, path, minutes, stamp, categoryPath, tagPath } from '../../utils/posts'
@@ -7,11 +9,12 @@ const i = posts.findIndex((p) => p.id === Astro.params.slug)
 if (i === -1) return Astro.rewrite('/404/')
 const p = posts[i],
   d = p.data
-const { html, headings } = await markdown(p.body)
+const style = theme(d.style, d.category)
+const { html, headings } = await markdown(p.body, style)
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
 ---
 
-<Base title={d.title} description={d.description} image={d.image}>
+<Base title={d.title} description={readable(d.description)} image={d.image}>
   <div id="progress"></div>
   <div class="columns-blog">
     <article class="card reading w-full min-w-0">
@@ -25,7 +28,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
             <a href={tagPath(t)}># {t}</a>
           ))}
         </div>
-        <div class="prose">
+        <div class="prose writing" data-writing={style}>
           <Fragment set:html={html} />
         </div>
       </div>
@@ -38,17 +41,27 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
         )}
       </div>
     </article>
-    <section class="toc card">
-      <h3>文章目录</h3>
+    <details class="toc card" open>
+      <summary>文章目录</summary>
       {toc.map((h) => (
         <a class:list={[h.depth === 3 && 'pl-4']} href={'#' + h.slug}>
           {h.text}
         </a>
       ))}
       <a href="/archive/">查看全部文章 →</a>
-    </section>
+    </details>
   </div>
   <script>
+    const contents = document.querySelector<HTMLDetailsElement>('details.toc')!
+    const mobile = matchMedia('(max-width:900px)')
+    const adapt = () => {
+      contents.open = !mobile.matches
+    }
+    adapt()
+    mobile.addEventListener('change', adapt)
+    contents.addEventListener('click', (e) => {
+      if (mobile.matches && e.target instanceof HTMLAnchorElement) contents.open = false
+    })
     const bar = document.getElementById('progress')!
     const update = () =>
       (bar.style.width =

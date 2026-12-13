@@ -1,0 +1,223 @@
+.prose {
+  --pen: var(--accent);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+[data-writing='code'] {
+  --pen: #729bc3;
+}
+[data-writing='academy'] {
+  --pen: #788fce;
+}
+[data-writing='workshop'] {
+  --pen: #609eaa;
+}
+[data-writing='diary'] {
+  --pen: #e7a9ae;
+}
+[data-writing='essay'] {
+  --pen: #719bd8;
+  line-height: 2.1;
+}
+[data-writing='guide'] {
+  --pen: #6389b2;
+}
+.prose .symbol {
+  display: inline-flex;
+  vertical-align: -0.17em;
+  width: 17px;
+  height: 17px;
+  color: color-mix(in srgb, var(--symbol) 72%, var(--ink));
+  margin-right: 0.32em;
+}
+.symbol svg {
+  width: 100%;
+  height: 100%;
+}
+.prose :is(h2, h3) .symbol {
+  width: 26px;
+  height: 26px;
+}
+.prose .hint > strong .symbol {
+  width: 22px;
+  height: 22px;
+  vertical-align: -0.32em;
+}
+.prose .hint {
+  --tone: var(--pen);
+  margin: 1.4em 0;
+  padding: 14px 20px;
+  border-radius: 5px 15px 15px 5px;
+  border-left: 4px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, var(--paper));
+}
+.prose .hint > :last-child {
+  margin-bottom: 0;
+}
+.prose .hint > strong,
+.hint summary {
+  color: color-mix(in srgb, var(--tone) 32%, var(--ink));
+  font-weight: 700;
+}
+.hint summary {
+  cursor: pointer;
+}
+.prose :is(.tip, .summary) {
+  --tone: #57ab94;
+}
+.prose .warning {
+  --tone: #d89542;
+}
+.prose .danger,
+.bad-math {
+  --tone: #d76468;
+}
+.prose .bad-math {
+  color: color-mix(in srgb, var(--tone) 70%, var(--ink));
+}
+.prose mark {
+  background: color-mix(in srgb, #edbc46 36%, transparent);
+  color: inherit;
+  border-radius: 4px;
+}
+.prose table {
+  margin: 1.35em auto;
+  border-radius: 10px;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  max-width: 100%;
+  width: fit-content;
+}
+.prose :is(th, td) {
+  border: 1px solid var(--rule);
+  padding: 0.45em 0.85em;
+  min-width: 5em;
+}
+.prose th {
+  background: color-mix(in srgb, var(--pen) 18%, var(--paper));
+}
+.prose tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--pen) 6%, var(--paper));
+}
+.prose .equation {
+  cursor: copy;
+  overflow-wrap: normal;
+  position: relative;
+}
+.prose div.equation {
+  overflow: auto;
+  padding: 0 6px;
+}
+.prose .katex-display {
+  width: max-content;
+  min-width: 100%;
+}
+.prose span.equation {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow: auto;
+}
+.prose .equation.copied:before {
+  content: '已复制';
+  position: absolute;
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 1;
+  font: 12px/1.5 sans-serif;
+}
+.prose .pictures {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  margin: 1.6em 0;
+}
+.pictures figure {
+  min-width: 0;
+}
+.pictures img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.pictures figcaption {
+  text-align: center;
+  font-size: 0.86em;
+  color: var(--muted);
+  margin-top: 0.45em;
+}
+[data-theme='dark'] .pictures img {
+  filter: brightness(0.85);
+}
+.prose .footnotes {
+  font-size: 0.9em;
+}
+.prose input[type='checkbox'] {
+  accent-color: var(--pen);
+}
+
+.toc summary {
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.toc a.pl-4 {
+  padding-left: 1rem;
+  font-size: 0.9em;
+}
+.prose :is(h2, h3) {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 900px) {
+  .columns-blog > .reading {
+    min-width: 0;
+    width: 100%;
+  }
+  .toc.card {
+    padding: 14px 20px;
+  }
+}
+
+.prose .cell-math {
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+.prose table {
+  scrollbar-width: none;
+}
+.prose table::-webkit-scrollbar {
+  display: none;
+}
+.prose .section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 2.5em auto 1.25em;
+  width: min(88%, 440px);
+}
+.prose .section-divider::before,
+.prose .section-divider::after {
+  content: '';
+  height: 1.5px;
+  flex: 1;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--pen) 65%, transparent)
+  );
+}
+.prose .section-divider::after {
+  transform: rotate(180deg);
+}
+.prose .section-divider .symbol {
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-6deg);
+}
+.prose .section-divider + h2 {
+  margin-top: 0;
+}

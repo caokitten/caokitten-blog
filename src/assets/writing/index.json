@@ -1,0 +1,938 @@
+[
+  {
+    "id": "code",
+    "key": "note",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "tip",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "important",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "warning",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "danger",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "concept",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "example",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "question",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "exercise",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "summary",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "code",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "terminal",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "run",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "config",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "file",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "api",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "database",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "debug",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "error",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "deploy",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "version",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "test",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "start",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "break",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "accent",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "code",
+    "key": "finish",
+    "color": "729BC3",
+    "name": "Mist Code"
+  },
+  {
+    "id": "academy",
+    "key": "note",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "tip",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "important",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "warning",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "danger",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "concept",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "example",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "question",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "exercise",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "summary",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "definition",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "formula",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "derive",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "chart",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "experiment",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "think",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "practice",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "answer",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "focus",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "review",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "expand",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "measure",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "start",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "break",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "accent",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "academy",
+    "key": "finish",
+    "color": "788FCE",
+    "name": "Blue Academy"
+  },
+  {
+    "id": "workshop",
+    "key": "note",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "tip",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "important",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "warning",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "danger",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "concept",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "example",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "question",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "exercise",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "summary",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "requirements",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "design",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "architecture",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "development",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "progress",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "commit",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "issue",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "fix",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "release",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "optimize",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "plan",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "review",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "start",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "break",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "accent",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "workshop",
+    "key": "finish",
+    "color": "609EAA",
+    "name": "Workshop"
+  },
+  {
+    "id": "diary",
+    "key": "note",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "tip",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "important",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "warning",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "danger",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "concept",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "example",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "question",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "exercise",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "summary",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "date",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "weather",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "mood",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "place",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "food",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "camera",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "travel",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "music",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "reading",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "joy",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "favorite",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "memory",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "start",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "break",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "accent",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "diary",
+    "key": "finish",
+    "color": "E7A9AE",
+    "name": "Sunny Diary"
+  },
+  {
+    "id": "essay",
+    "key": "note",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "tip",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "important",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "warning",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "danger",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "concept",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "example",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "question",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "exercise",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "summary",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "think",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "inspiration",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "fragment",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "memory",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "quote",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "insight",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "dream",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "night",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "letter",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "distance",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "pause",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "end",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "start",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "break",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "accent",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "essay",
+    "key": "finish",
+    "color": "719BD8",
+    "name": "Quiet Sea"
+  },
+  {
+    "id": "guide",
+    "key": "note",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "tip",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "important",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "warning",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "danger",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "concept",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "example",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "question",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "exercise",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "summary",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "prepare",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "install",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "connect",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "config",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "command",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "parameter",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "demo",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "notice",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "check",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "trouble",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "backup",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "restore",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "start",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "break",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "accent",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  },
+  {
+    "id": "guide",
+    "key": "finish",
+    "color": "6389B2",
+    "name": "Pocket Guide"
+  }
+]

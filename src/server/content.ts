@@ -1,3 +1,4 @@
+import { styleSchema } from './writing.ts'
 import { z } from 'zod'
 import { parse } from 'yaml'
 import { createHash, randomUUID } from 'node:crypto'
@@ -14,7 +15,8 @@ export const label = z
   .max(80)
   .regex(/^[^\\/?#%]+$/)
   .refine((s) => s !== '.' && s !== '..')
-const meta = z.object({
+export const meta = z.object({
+  style: styleSchema.optional(),
   title: z.string().trim().min(1).max(300),
   description: z.string().default(''),
   published: z.coerce.date(),
@@ -64,7 +66,8 @@ export async function storeImage(bytes: Buffer, group: string) {
       url: '/media/' + id,
     })
   }
-  if (group === 'xiaoyu') set('assets', id, { ...get<Record<string,unknown>>('assets', id), fish: true })
+  if (group === 'xiaoyu')
+    set('assets', id, { ...get<Record<string, unknown>>('assets', id), fish: true })
   return get('assets', id)
 }
 export function saveArticle(article: Article, expected?: number) {

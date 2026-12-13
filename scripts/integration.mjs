@@ -82,7 +82,7 @@ try {
   fs.copyFileSync('public/caokitten.jpg', path + '/pic.jpg')
   fs.writeFileSync(
     path + '/index.md',
-    '---\ntitle: 我是测试\npublished: 2026-12-13\ncategory: 新分类\ntags: [检索]\nimage: ./pic.jpg\n---\n## 内容\n![图片](./pic.jpg)\n<script>alert(1)</script>',
+    '---\nstyle: academy\ntitle: 我是测试\npublished: 2026-12-13\ncategory: 新分类\ntags: [检索]\nimage: ./pic.jpg\n---\n## 内容\n![图片](./pic.jpg "图注")\n\n<script>alert(1)</script>',
   )
   cli('post', 'upload', path)
   assert((await get('/')).includes('我是测试'))
@@ -102,7 +102,8 @@ try {
   await get('/posts/testing/', 404)
   assert.equal(await get('/search.json?q=我是测试'), '[]')
   cli('backup', 'restore', snap, '--yes')
-  await get('/posts/testing/')
+  assert.match(await get('/posts/testing/'), /data-writing="academy"/)
+  assert.match(await get('/posts/testing/'), /<figcaption>图注/)
   cli('post', 'unpublish', 'testing')
   await get('/posts/testing/', 404)
   cli('post', 'publish', 'testing')
@@ -112,7 +113,7 @@ try {
   seed()
   assert((await get('/')).includes('确认立即更新'))
   cli('export', base + '/export')
-  assert(fs.existsSync(base + '/export/posts/testing/index.md'))
+  assert.match(fs.readFileSync(base + '/export/posts/testing/index.md', 'utf8'), /style: academy/)
   console.log('CLI + restore OK')
   const api = (key, data, status = 200, method = 'POST', secret = token) =>
     get('/api/v1/integrations/xiaoyu/' + key, status, {
