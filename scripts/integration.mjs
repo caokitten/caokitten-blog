@@ -1,3 +1,4 @@
+import { DatabaseSync } from 'node:sqlite'
 import { spawn, execFileSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
@@ -76,6 +77,37 @@ try {
   assert((await get('/')).includes('语料测试'))
   cli('quote', 'push', base + '/quotes.yaml')
   assert(!(await get('/')).includes('语料测试'))
+  // Create fixtures in an order that differs from both slug and publish-time order.
+  const addPost = (id, published) => {
+    const file = base + '/' + id + '.md'
+    fs.writeFileSync(file, `---\ntitle: ${id}\npublished: ${published}\n---\n排序测试`)
+    cli('post', 'upload', file)
+  }
+  addPost('order-mid', '2025-05-01T12:00:00Z')
+  addPost('order-a', '2025-05-01')
+  addPost('order-z', '2025-05-01')
+  addPost('order-b', '2025-05-01')
+  const fixtures = new DatabaseSync(env.DATA_DIR + '/blog.db')
+  try {
+    fixtures.exec("UPDATE post_revisions SET created='2025-05-01 01:00:00' WHERE id LIKE 'order-%'")
+  } finally {
+    fixtures.close()
+  }
+  const checkArchive = async () => {
+    const html = await get('/archive/')
+    const links = [...html.matchAll(/href="\/posts\/(order-[a-z]+)\/"/g)]
+    assert.deepEqual(
+      links.map((m) => m[1]),
+      ['order-mid', 'order-b', 'order-z', 'order-a'],
+    )
+  }
+  await checkArchive()
+  cli('post', 'pull', 'order-a', '--out', base + '/edited')
+  fs.appendFileSync(base + '/edited/index.md', '更新正文')
+  cli('post', 'upload', base + '/edited')
+  await checkArchive()
+  for (const id of ['order-mid', 'order-a', 'order-z', 'order-b']) cli('post', 'delete', id)
+  console.log('Archive order OK')
   console.log('SSR OK')
   const path = base + '/testing'
   fs.mkdirSync(path)
