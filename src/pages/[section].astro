@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import { stringify } from 'yaml'
 import { list } from '../server/db'
 const friends = list('friends'),
   repos = list('projects').filter((r) => !r.hidden)
@@ -10,6 +11,16 @@ if (!['projects', 'friends'].includes(Astro.params.section!)) return Astro.rewri
 const projects = Astro.params.section === 'projects'
 const title = projects ? '作品' : '友链'
 const Icon = projects ? Github : Users
+const home = new URL('/', process.env.SITE_URL || Astro.site)
+const avatar = new URL(site.avatar, home)
+const description = '分享一点学习的喜悦，偶尔收藏些平凡日子里的小确幸'
+const cardYaml = projects ? '' : stringify({
+  name: site.title,
+  url: home.href,
+  avatar: avatar.href,
+  description,
+}, { lineWidth: 0 })
+const local = ['localhost', '127.0.0.1', '[::1]'].includes(home.hostname)
 const links: { url: string; name: string; description: string; image?: string }[] = projects
   ? repos
   : friends
@@ -52,9 +63,74 @@ const links: { url: string; name: string; description: string; image?: string }[
         {projects && <a href={site.github + '?tab=repositories'}>前往 GitHub 查看仓库 ↗</a>}
       </div>
     )}
+    {!projects && (
+      <section class="exchange card">
+        <div class="heading">
+          <img src={site.avatar} alt="" width="54" height="54" />
+          <h2>本站名片</h2>
+          <button type="button" id="copy-card" data-yaml={cardYaml} aria-live="polite">复制</button>
+        </div>
+        <div id="card-info">
+          <p>{site.title}</p>
+          <p><a href={home.href} aria-label="本站网址">{home.href}</a></p>
+          <p><a href={avatar.href} aria-label="本站头像">{avatar.href}</a></p>
+          <p>{description}</p>
+        </div>
+        {local && <p class="hint">本机预览中，交换友链前请将本地地址换成公开网址。</p>}
+      </section>
+    )}
   </div>
 </Base>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-card')
+  const info = document.querySelector('#card-info')
+  if (button && info) {
+    let timer: number
+    button.onclick = async () => {
+      const text = button.dataset.yaml!
+      try {
+        await navigator.clipboard.writeText(text)
+        button.textContent = '已复制'
+      } catch {
+        const fallback = document.createElement('textarea')
+        fallback.value = text
+        fallback.readOnly = true
+        fallback.rows = 5
+        fallback.style.width = '100%'
+        fallback.setAttribute('aria-label', '本站名片 YAML')
+        info.querySelector('textarea')?.remove()
+        info.append(fallback)
+        fallback.select()
+        button.textContent = '请手动复制'
+      }
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => (button.textContent = '复制'), 2500)
+    }
+  }
+</script>
 <style>
+  .exchange {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+  }
+  #card-info {
+    margin-top: 16px;
+    line-height: 1.9;
+  }
+  .exchange a,
+  .exchange button {
+    color: var(--link);
+  }
+  .exchange button {
+    padding: 6px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+  .hint {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+  }
   .shelf {
     max-width: 1000px;
     margin: auto;

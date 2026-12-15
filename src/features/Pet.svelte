@@ -126,11 +126,13 @@
     position: relative;
     display: block;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
     width: var(--side);
     left: calc(var(--side) * -0.44);
     aspect-ratio: 1;
   }
-  .pet:focus-within {
+  .pet:has(a:focus-visible) {
     outline: 2px solid var(--link);
     outline-offset: -2px;
   }
