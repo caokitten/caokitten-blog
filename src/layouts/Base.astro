@@ -207,7 +207,7 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
         root.dataset.palette = id
         const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!
         icon.dataset.original ||= icon.href
-        icon.href = id === 'plain' ? icon.dataset.original : '/lantern/' + id + '.svg'
+        icon.href = id === 'plain' ? icon.dataset.original : '/_astro/lantern/' + id + '.svg'
         palettes.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.paletteId === id)))
         syncPicker()
       }

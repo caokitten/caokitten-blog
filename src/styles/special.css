@@ -1,14 +1,14 @@
 /* 仅装饰层。一般主题沿用站点图标和原有组件。 */
 :root[data-palette="book"], [data-palette-id="book"] {
-  --emblem: url('/lantern/book.svg');
+  --emblem: url('/_astro/lantern/book.svg');
   --ornament: var(--pin);
 }
 :root[data-palette="tide"], [data-palette-id="tide"] {
-  --emblem: url('/lantern/tide.svg');
+  --emblem: url('/_astro/lantern/tide.svg');
   --ornament: var(--pen-workshop);
 }
 :root[data-palette="glass"], [data-palette-id="glass"] {
-  --emblem: url('/lantern/glass.svg');
+  --emblem: url('/_astro/lantern/glass.svg');
   --ornament: var(--pen-essay);
 }
 #colors { max-height: calc(100dvh - 82px); overflow: auto }
@@ -60,9 +60,9 @@
 @keyframes glint { 50% { transform: rotate(18deg) scale(1.1); filter:brightness(1.2) } }
 
 /* 纹样只出现在留白、侧栏与页脚。 */
-:root[data-palette="book"] { --pattern: url('/lantern/paper.svg') }
-:root[data-palette="tide"] { --pattern: url('/lantern/current.svg') }
-:root[data-palette="glass"] { --pattern: url('/lantern/prism.svg') }
+:root[data-palette="book"] { --pattern: url('/_astro/lantern/paper.svg') }
+:root[data-palette="tide"] { --pattern: url('/_astro/lantern/current.svg') }
+:root[data-palette="glass"] { --pattern: url('/_astro/lantern/prism.svg') }
 :root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
   & .profile, & footer { position: relative }
   & .profile::before, & .profile::after, & footer::after {
@@ -86,9 +86,9 @@
   .profile::before,.profile::after { display:none }
 }
 
-:root[data-palette="book"] { --trail:url('/lantern/book-trail.svg') }
-:root[data-palette="tide"] { --trail:url('/lantern/tide-trail.svg') }
-:root[data-palette="glass"] { --trail:url('/lantern/glass-trail.svg') }
+:root[data-palette="book"] { --trail:url('/_astro/lantern/book-trail.svg') }
+:root[data-palette="tide"] { --trail:url('/_astro/lantern/tide-trail.svg') }
+:root[data-palette="glass"] { --trail:url('/_astro/lantern/glass-trail.svg') }
 @media screen {
   :root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
     & footer {
@@ -156,7 +156,7 @@
 }
 /* 黑猫用 2×2 网格，小鱼和小璃共用 4×2 网格。 */
 :root[data-palette="book"] {
-  --sticker-sheet: url('/lantern/kitten-v3.webp');
+  --sticker-sheet: url('/_astro/lantern/kitten-v3.webp');
   --sticker-width: 200%;
   --sticker-row: 100%;
   --empty-x: 0%;
@@ -170,7 +170,7 @@
   & .shelf:not(:has(.blank)) .exchange > .heading::after, & .missing::before {
     content:""; display:block; flex:none;
     width:96px; aspect-ratio:1;
-    background: var(--sticker-sheet,url('/lantern/reactions.webp')) var(--sticker-col,var(--empty-x,66.6667%)) var(--sticker-row) / var(--sticker-width,400%) 200% no-repeat;
+    background: var(--sticker-sheet,url('/_astro/lantern/reactions.webp')) var(--sticker-col,var(--empty-x,66.6667%)) var(--sticker-row) / var(--sticker-width,400%) 200% no-repeat;
     filter: url(#lantern-cutout);
     pointer-events:none;
   }
