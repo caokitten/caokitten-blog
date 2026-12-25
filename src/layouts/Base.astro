@@ -114,11 +114,11 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
         <button id="reset-color">恢复默认</button>
       </div>
       <div class="flex justify-between my-4">
-        {['#729bc3', '#8073d1', '#cf6894', '#df8844', '#359b83', '#447acb'].map((color) => (
+        {[1, 2, 3, 4, 5, 6].map((slot) => (
           <button
-            aria-label={'选用 ' + color}
-            style={{ background: color }}
-            data-color={color}
+            aria-label={'选用配色 ' + slot}
+            style={{ background: `var(--picker-${slot})` }}
+            data-color={slot}
           ></button>
         ))}
       </div>
@@ -167,11 +167,17 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
       })
       const picker = document.querySelector<HTMLInputElement>('#color')!
       const root = document.documentElement
+      const palette = (name: string) => {
+        const color = getComputedStyle(root).getPropertyValue(name).trim()
+        return color.replace(/^#([a-f0-9])([a-f0-9])([a-f0-9])$/i, '#$1$1$2$2$3$3')
+      }
       const show = (value: string) => {
         picker.value = value
         document.querySelector('#hex')!.textContent = value
       }
-      show(root.style.getPropertyValue('--brand') || '#729bc3')
+      const syncPicker = () => show(root.style.getPropertyValue('--brand') || palette('--accent'))
+      syncPicker()
+      new MutationObserver(syncPicker).observe(root, { attributeFilter: ['data-theme'] })
       function choose(value: string) {
         root.dataset.custom = 'true'
         root.style.setProperty('--brand', value)
@@ -181,13 +187,13 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
       picker.oninput = () => choose(picker.value)
       document
         .querySelectorAll<HTMLButtonElement>('[data-color]')
-        .forEach((btn) => (btn.onclick = () => choose(btn.dataset.color!)))
+        .forEach((btn) => (btn.onclick = () => choose(palette('--picker-' + btn.dataset.color))))
       document.querySelector('#reset-color')!.addEventListener('click', () => {
         delete root.dataset.custom
         root.style.removeProperty('--brand')
         if (root.dataset.primary) choose(root.dataset.primary)
         localStorage.removeItem('brand')
-        show(root.dataset.primary || '#729bc3')
+        syncPicker()
       })
       const menu = document.querySelector('#menu')!
       const nav = document.querySelector('nav')!

@@ -7,9 +7,9 @@ import katex from 'katex'
 import { readFileSync } from 'node:fs'
 import icons from '../assets/writing/index.json' with { type: 'json' }
 const library = new Map(
-  icons.map(({ id, key, color }) => [
+  icons.map(({ id, key }) => [
     id + '/' + key,
-    { color, svg: readFileSync('src/assets/writing/' + id + '/' + key + '.svg', 'utf8') },
+    { id, svg: readFileSync('src/assets/writing/' + id + '/' + key + '.svg', 'utf8') },
   ]),
 )
 export const labels = {
@@ -34,9 +34,9 @@ export function enhance(md: MarkdownIt, style: string, issues: string[]) {
     if (!item) issues.push('图标未收录 ' + ref)
     const entry = item || library.get('code/' + key)
     return entry
-      ? '<span class="symbol" aria-hidden="true" style="--symbol:#' +
-          entry.color +
-          '">' +
+      ? '<span class="symbol" aria-hidden="true" style="--symbol:var(--pen-' +
+          entry.id +
+          ')">' +
           entry.svg +
           '</span>'
       : esc(key)

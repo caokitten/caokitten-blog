@@ -1,0 +1,113 @@
+/* 全站颜色入口。默认浅色，深色仅覆盖不同的值。组件使用语义变量。 */
+:root {
+  --bg: #faf6ee;
+  --paper: #fffdf8;
+  --ink: #202b46;
+  --text: #414051;
+  --muted: #726957;
+  --accent: #bd792b;
+  --link: #905316;
+  --tint: #f8ebd5;
+  --rule: #ede2d2;
+  --note: #fff5db;
+  --sky: #e5f3f5;
+  --pink: #f5e4e9;
+  --mint: #e1f0e9;
+  --yellow: #f8ebcf;
+  --selected: #73502e;
+  --selected-text: #fffcf6;
+  --mint-ink: #316952;
+  --pink-ink: #854157;
+  --yellow-ink: #805320;
+  --pen-code: #527797;
+  --pen-academy: #91622c;
+  --pen-workshop: #387778;
+  --pen-diary: #a66577;
+  --pen-essay: #78669c;
+  --pen-guide: #586a85;
+  --tip: #347563;
+  --warning: #99601a;
+  --danger: #ae424c;
+  --marker: #edbc46;
+  --ocean: #7097bd;
+  --lavender: #b6afe5;
+  --shadow: #243046;
+  --shine: #fff;
+  --star: #dfa748;
+  --star-fill: #ffdc8a;
+  --tape: #efca7877;
+  --tape-light: #ffe3a7aa;
+  --line: #d2b87e55;
+  --pin: #d5a056;
+  /* 取色器和 --accent 默认值用六位十六进制，兼容原生颜色输入框 */
+  --picker-1: #729bc3;
+  --picker-2: #8073d1;
+  --picker-3: #cf6894;
+  --picker-4: #df8844;
+  --picker-5: #359b83;
+  --picker-6: #447acb;
+  /* Shiki 的 CSS 变量主题，随页面切换，无需重新渲染 Markdown */
+  --shiki-background: #f4efe6;
+  --shiki-foreground: var(--ink);
+  --shiki-token-link: var(--link);
+  --shiki-token-comment: var(--muted);
+  --shiki-token-keyword: var(--pen-essay);
+  --shiki-token-function: var(--pen-code);
+  --shiki-token-string: var(--tip);
+  --shiki-token-string-expression: var(--tip);
+  --shiki-token-parameter: var(--text);
+  --shiki-token-punctuation: var(--text);
+  --shiki-token-constant: var(--pen-academy);
+  --shiki-token-inserted: var(--tip);
+  --shiki-token-deleted: var(--danger);
+  --shiki-token-changed: var(--warning);
+}
+:root[data-theme='dark'] {
+  --base-dark: #1c1f24;
+  --bg: var(--base-dark);
+  --paper: #262a30;
+  --ink: #c9cdd2;
+  --text: #b9bec5;
+  --muted: #9da5af;
+  --accent: #a6b4c4;
+  --link: #afc2d4;
+  --tint: #343c46;
+  --rule: #383e46;
+  --note: #302f2d;
+  --sky: #242d39;
+  color-scheme: dark;
+  --pink: #49363f;
+  --mint: #2b413c;
+  --yellow: #443d32;
+  --selected: #435569;
+  --selected-text: #e0e5ea;
+  --mint-ink: var(--ink);
+  --pink-ink: var(--ink);
+  --yellow-ink: var(--ink);
+  --pen-code: #97b4ce;
+  --pen-academy: #c3ad92;
+  --pen-workshop: #8dbab8;
+  --pen-diary: #c8a1ac;
+  --pen-essay: #b6a8cb;
+  --pen-guide: #a6b3c7;
+  --tip: #90bcae;
+  --warning: #c7ab86;
+  --danger: #da969b;
+  --marker: #917c49;
+  --ocean: #849eb9;
+  --lavender: #a89fc4;
+  --shadow: #070a0f;
+  --shiki-background: #1e2126;
+}
+:root[data-custom] {
+  --accent: color-mix(in srgb, var(--brand) 62%, var(--ink));
+  --link: color-mix(in srgb, var(--brand) 25%, var(--ink));
+  --selected: color-mix(in srgb, var(--brand) 32%, var(--ink));
+  --tint: color-mix(in srgb, var(--brand) 14%, var(--paper));
+  --bg: color-mix(in srgb, var(--brand) 6%, var(--paper));
+  --sky: color-mix(in srgb, var(--brand) 14%, var(--paper));
+}
+:root[data-custom][data-theme='dark'] {
+  --selected: color-mix(in srgb, var(--brand) 24%, var(--paper));
+  --bg: color-mix(in srgb, var(--brand) 5%, var(--base-dark));
+}

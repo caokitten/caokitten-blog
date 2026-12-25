@@ -2,7 +2,8 @@ import { enhance } from './plugins.ts'
 import { readable } from './writing.ts'
 import MarkdownIt from 'markdown-it'
 import anchor from 'markdown-it-anchor'
-import { codeToHtml, bundledLanguages } from 'shiki'
+import { codeToHtml, bundledLanguages, createCssVariablesTheme } from 'shiki'
+const syntaxTheme = createCssVariablesTheme({})
 export async function markdown(body: string, style = 'code') {
   const md = new MarkdownIt({ html: false }).use(anchor, {
     slugify: (s: string) => s.trim().replace(/[^\p{L}\p{N}_-]+/gu, '-') || 'section',
@@ -25,7 +26,7 @@ export async function markdown(body: string, style = 'code') {
       blocks.set(
         i,
         await codeToHtml(t.content, {
-          theme: 'github-dark',
+          theme: syntaxTheme,
           lang: Object.hasOwn(bundledLanguages, lang) ? lang : 'text',
         }),
       )

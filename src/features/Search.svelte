@@ -66,7 +66,7 @@
     max-height: 75vh;
   }
   dialog::backdrop {
-    background: #19283966;
+    background: color-mix(in srgb, var(--shadow) 40%, transparent);
     backdrop-filter: blur(4px);
   }
   input {

@@ -98,16 +98,13 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
 </Base>
 <style>
   .ocean {
-    --blue: #719bd8;
-    --lavender: #b6afe5;
+    --blue: var(--ocean);
+    --lavender: var(--lavender);
     max-width: 1050px;
     margin: auto;
   }
   :global(body:has(.ocean)) {
-    background: linear-gradient(145deg, #eff7ff, #e3edff);
-  }
-  :global([data-theme='dark'] body:has(.ocean)) {
-    background: linear-gradient(145deg, #111e37, #132844);
+    background: linear-gradient(145deg, var(--bg), var(--sky));
   }
   .room {
     position: relative;
@@ -115,13 +112,13 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
     overflow: hidden;
     border-radius: 24px;
     margin-bottom: 24px;
-    background: #edf5ff;
+    background: var(--sky);
     min-height: 230px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: 4.5%;
-    color: #476398;
+    color: var(--link);
   }
   .room:before {
     content: '';
@@ -130,10 +127,6 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
     background: url('/xiaoyu/room.webp') right 58% / cover;
     z-index: -1;
     mask-image: linear-gradient(90deg, #0003, #000 50%);
-  }
-  :global([data-theme='dark']) .room {
-    background: #1c315b;
-    color: #deeaff;
   }
   :global([data-theme='dark']) .room:before {
     filter: brightness(0.65) saturate(1.3);
@@ -213,11 +206,11 @@ if (person.portrait) animations.idle = '/media/' + person.portrait
     position: absolute;
     left: 35%;
     bottom: 10%;
-    border: 2px solid #ffffff99;
+    border: 2px solid color-mix(in srgb, var(--shine) 60%, transparent);
     border-radius: 50%;
     width: 20px;
     height: 20px;
-    box-shadow: inset 3px 3px 5px #fff7;
+    box-shadow: inset 3px 3px 5px color-mix(in srgb, var(--shine) 47%, transparent);
     animation: drift 6s ease-in-out infinite;
   }
   .room i:nth-child(2) {

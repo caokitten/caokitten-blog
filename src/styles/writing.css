@@ -4,23 +4,23 @@
   min-width: 0;
 }
 [data-writing='code'] {
-  --pen: #729bc3;
+  --pen: var(--pen-code);
 }
 [data-writing='academy'] {
-  --pen: #788fce;
+  --pen: var(--pen-academy);
 }
 [data-writing='workshop'] {
-  --pen: #609eaa;
+  --pen: var(--pen-workshop);
 }
 [data-writing='diary'] {
-  --pen: #e7a9ae;
+  --pen: var(--pen-diary);
 }
 [data-writing='essay'] {
-  --pen: #719bd8;
+  --pen: var(--pen-essay);
   line-height: 2.1;
 }
 [data-writing='guide'] {
-  --pen: #6389b2;
+  --pen: var(--pen-guide);
 }
 .prose .symbol {
   display: inline-flex;
@@ -63,20 +63,20 @@
   cursor: pointer;
 }
 .prose :is(.tip, .summary) {
-  --tone: #57ab94;
+  --tone: var(--tip);
 }
 .prose .warning {
-  --tone: #d89542;
+  --tone: var(--warning);
 }
 .prose .danger,
 .bad-math {
-  --tone: #d76468;
+  --tone: var(--danger);
 }
 .prose .bad-math {
   color: color-mix(in srgb, var(--tone) 70%, var(--ink));
 }
 .prose mark {
-  background: color-mix(in srgb, #edbc46 36%, transparent);
+  background: color-mix(in srgb, var(--marker) 36%, transparent);
   color: inherit;
   border-radius: 4px;
 }
