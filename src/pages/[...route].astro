@@ -52,7 +52,7 @@ const link = (n: number) => '/' + prefix + (n === 1 ? '' : 'page/' + n + '/')
         <PostCard p={p} />
       ))}
       {!items.length && (
-        <div class="card text-center">
+        <div class="card text-center no-posts">
           <PawPrint class="mx-auto mb-3" />
           这里还没有文章，去<a href="/">首页</a>看看吧。
         </div>

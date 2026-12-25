@@ -99,15 +99,129 @@
   --shadow: #070a0f;
   --shiki-background: #1e2126;
 }
-:root[data-custom] {
+/* 经典沿用原站的蓝白色调，夜间沿用中性阅读色。 */
+:root[data-palette="plain"] {
+  --bg: #eff4f9;
+  --paper: #ffffff;
+  --ink: #293b50;
+  --text: #354456;
+  --muted: #566a80;
+  --accent: #729bc3;
+  --link: #406b97;
+  --tint: #e3effb;
+  --sky: #e2f2ff;
+  --rule: #dfe8f1;
+  --note: #fffaf0;
+  --selected: #40668b;
+  --shiki-background: #edf2f8;
+}
+:root[data-palette="plain"][data-theme="dark"] {
+  --base-dark: #1b2027;
+  --bg: var(--base-dark);
+  --paper: #252b33;
+  --ink: #c9cdd2;
+  --text: #b9bec5;
+  --muted: #9da9b7;
+  --accent: #91adc8;
+  --link: #acc4da;
+  --tint: #313f50;
+  --sky: #253344;
+  --rule: #37414e;
+  --note: #2b3138;
+  --selected: #41576e;
+  --shiki-background: #1c222a;
+}
+:root[data-palette="tide"] {
+  --bg: #f1f7f7;
+  --paper: #fbfefe;
+  --ink: #233b45;
+  --text: #384e56;
+  --muted: #586d76;
+  --accent: #42838b;
+  --link: #28616c;
+  --tint: #dcefed;
+  --selected: #355f69;
+  --sky: #e0eff0;
+  --rule: #d5e5e7;
+  --note: #eaf3f3;
+  --shiki-background: #eaf2f3;
+}
+:root[data-palette="tide"][data-theme="dark"] {
+  --base-dark: #1c2326;
+  --paper: #252e32;
+  --ink: #c8d2d4;
+  --text: #b7c5c8;
+  --muted: #9aafb4;
+  --accent: #84b4bc;
+  --link: #9fc6cb;
+  --tint: #314347;
+  --selected: #385961;
+  --sky: #273b40;
+  --rule: #36464a;
+  --note: #2b3637;
+  --shiki-background: #1d2528;
+  --bg: var(--base-dark);
+}
+:root[data-palette="glass"] {
+  --bg: #f6f3f8;
+  --paper: #fdfbfe;
+  --ink: #383348;
+  --text: #4a4559;
+  --muted: #70677c;
+  --accent: #8770a1;
+  --link: #705483;
+  --tint: #eee6f4;
+  --selected: #66517c;
+  --sky: #ede8f6;
+  --rule: #e5dfec;
+  --note: #f6eff6;
+  --shiki-background: #f1edf5;
+}
+:root[data-palette="glass"][data-theme="dark"] {
+  --base-dark: #211f27;
+  --paper: #2c2933;
+  --ink: #d0cbd6;
+  --text: #c1bcc8;
+  --muted: #aaa2b5;
+  --accent: #b2a2c7;
+  --link: #c3b3d5;
+  --tint: #3e364b;
+  --selected: #574866;
+  --sky: #342e42;
+  --rule: #41394c;
+  --note: #332f39;
+  --shiki-background: #231f2b;
+  --bg: var(--base-dark);
+}
+/* 所有主题共享组件适配。保留提示色的语义。 */
+:root[data-palette] {
+  --line: color-mix(in srgb, var(--accent) 24%, transparent);
+  --tape: color-mix(in srgb, var(--accent) 34%, transparent);
+  --tape-light: color-mix(in srgb, var(--tint) 85%, transparent);
+  --pin: var(--accent);
+  --pink: color-mix(in srgb, var(--pen-diary) 16%, var(--paper));
+  --mint: color-mix(in srgb, var(--tip) 15%, var(--paper));
+  --yellow: color-mix(in srgb, var(--warning) 15%, var(--paper));
+  --ocean: color-mix(in srgb, var(--accent) 65%, var(--pen-code));
+  --lavender: color-mix(in srgb, var(--accent) 30%, var(--pen-essay));
+}
+:root[data-palette="book"] { --pin: #d5a056; --bookmark: #973650 }
+:root[data-palette="book"][data-theme="dark"] { --bookmark: #b86375 }
+:root[data-custom][data-theme] {
   --accent: color-mix(in srgb, var(--brand) 62%, var(--ink));
-  --link: color-mix(in srgb, var(--brand) 25%, var(--ink));
+  --link: color-mix(in srgb, var(--brand) 23%, var(--ink));
   --selected: color-mix(in srgb, var(--brand) 32%, var(--ink));
+  --paper: color-mix(in srgb, var(--brand) 3%, #fff);
   --tint: color-mix(in srgb, var(--brand) 14%, var(--paper));
   --bg: color-mix(in srgb, var(--brand) 6%, var(--paper));
   --sky: color-mix(in srgb, var(--brand) 14%, var(--paper));
+  --rule: color-mix(in srgb, var(--accent) 21%, var(--paper));
+  --note: color-mix(in srgb, var(--accent) 7%, var(--paper));
+  --shiki-background: color-mix(in srgb, var(--accent) 9%, var(--paper));
 }
 :root[data-custom][data-theme='dark'] {
   --selected: color-mix(in srgb, var(--brand) 24%, var(--paper));
+  --paper: color-mix(in srgb, var(--brand) 4%, #25282e);
   --bg: color-mix(in srgb, var(--brand) 5%, var(--base-dark));
+  --shiki-background: var(--bg);
 }

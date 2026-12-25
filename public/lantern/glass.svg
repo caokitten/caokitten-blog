@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112">
+<defs>
+<radialGradient id="core"><stop stop-color="#fff5ff"/><stop offset=".72" stop-color="#d58aff"/><stop offset="1" stop-color="#6637b9"/></radialGradient>
+<linearGradient id="gold" x2="1" y2=".25"><stop stop-color="#984019"/><stop offset=".32" stop-color="#ffd580"/><stop offset=".6" stop-color="#b35d20"/><stop offset=".85" stop-color="#ffdf7e"/><stop offset="1" stop-color="#91421c"/></linearGradient>
+<linearGradient id="sea" x2=".6" y2="1"><stop stop-color="#4386de"/><stop offset=".55" stop-color="#111c56"/><stop offset="1" stop-color="#1878c0"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#gold)" stroke-width="4"><path d="M49 21C46 15 40 13 43 7S58 1 58 10Q57 15 49 21Z"/><circle cx="50" cy="26" r="5"/><path d="M50 29v7"/></g>
+<g fill="url(#core)" stroke="#6637b9" stroke-width="1.7" stroke-linejoin="round">
+<path stroke="url(#gold)" stroke-width="4" d="M50 26 70 51 97 69 69 86 50 110 31 85 3 69 31 50Z"/>
+<g stroke="#ffe1ff" stroke-width=".65">
+<path fill="#8050d2" d="M50 29v40L32 51ZM6 69h44L32 84ZM50 69l18-17 26 17ZM50 69v38l18-22Z"/>
+<path fill="#b58aee" d="M6 69 32 51 22 65ZM50 29 61 58 68 52ZM50 107 39 79 32 84ZM68 85 94 69 76 74Z"/>
+<path fill="#5632a6" d="M50 29 44 54 32 51ZM6 69l26 15-6-11ZM50 107l18-22-13 2ZM94 69 68 52l5 11Z"/>
+<path fill="#ffe3ff" d="M50 42 54 63 78 69 54 73 50 95 46 73 22 69 46 63Z"/>
+</g>
+<g transform="translate(50 70)" stroke-width="1.5"><rect x="-16" y="-10" width="32" height="20" rx="1.5" fill="#fff5ff"/><path fill="none" d="M-16 10-4 0M16 10 4 0"/><path fill="#fff" d="M-16-10 0 2 16-10Z"/></g></g></svg>

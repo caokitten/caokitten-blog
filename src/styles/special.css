@@ -1,0 +1,195 @@
+/* 仅装饰层。一般主题沿用站点图标和原有组件。 */
+:root[data-palette="book"], [data-palette-id="book"] {
+  --emblem: url('/lantern/book.svg');
+  --ornament: var(--pin);
+}
+:root[data-palette="tide"], [data-palette-id="tide"] {
+  --emblem: url('/lantern/tide.svg');
+  --ornament: var(--pen-workshop);
+}
+:root[data-palette="glass"], [data-palette-id="glass"] {
+  --emblem: url('/lantern/glass.svg');
+  --ornament: var(--pen-essay);
+}
+#colors { max-height: calc(100dvh - 82px); overflow: auto }
+[data-palette-id="plain"] { --emblem: url('/cat.svg') }
+#colors .palettes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; padding: 6px }
+#colors .palettes button { display:grid; justify-items:center; gap:3px; padding:8px 0; line-height:1.5 }
+.palettes button:hover { box-shadow: inset 0 0 0 1px var(--accent) }
+.palettes button::before {
+  content: ''; display: block; margin: 2px auto 4px;
+  width: 46px; height: 50px; background: var(--emblem) center/contain no-repeat;
+}
+:root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
+  & .brand img { content: var(--emblem); object-fit: contain }
+  & :is(.filters h2,.note h3) svg { display: none }
+  & :is(.filters h2,.note h3)::before, & footer::before {
+    content: ''; display: inline-block; width: 1.25em; height: 1.25em;
+    background: var(--emblem) center/contain no-repeat; vertical-align: middle;
+  }
+  & footer::before { display: block; margin: 0 auto 8px; width: 48px; height: 54px }
+  & .profile img { outline: 2px solid color-mix(in srgb,var(--ornament) 50%,transparent); outline-offset: 3px }
+  & .entry::before { content:''; position:absolute; pointer-events:none; background:var(--entry-mark,var(--ornament)) }
+  & .entry:hover { border-color:var(--ornament) }
+}
+[data-palette="book"] .entry::before {
+  width: 11px; height: 20px; top: 0; left: 6px;
+  --entry-mark: var(--bookmark); clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+}
+[data-palette="book"] .note { background-image:radial-gradient(ellipse at top right,color-mix(in srgb,var(--star) 16%,transparent),transparent 65%) }
+[data-palette="tide"] .entry::before {
+  width: 6px; height: 6px; border-radius: 50%; left: 5px; bottom: 24%;
+  box-shadow: 3px -10px 0 -1px var(--ornament),0 -17px 0 -2px var(--ornament);
+}
+[data-palette="tide"] .note::before {
+  background: radial-gradient(circle at 50% 100%,transparent 5px,var(--ornament) 6px 7px,transparent 8px) 0 0/16px 12px repeat-x;
+  transform: none;
+}
+[data-palette="glass"] .entry::before {
+  width: 13px; height: 20px; top: 18px; left: 2px;
+  clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%);
+}
+[data-palette="glass"] .note { background-image:linear-gradient(135deg,color-mix(in srgb,var(--lavender) 20%,transparent) 14%,transparent 14% 81%,color-mix(in srgb,var(--lavender) 15%,transparent) 81%) }
+@media (prefers-reduced-motion:no-preference) {
+  [data-palette="book"] .brand:hover img { animation: light-up 1.2s ease }
+  [data-palette="tide"] .brand:hover img, [data-palette="tide"] .entry:hover::before { animation: drift 1s ease }
+  [data-palette="glass"] .brand:hover img, [data-palette="glass"] .entry:hover::before { animation: glint .85s ease }
+}
+@keyframes light-up { 50% { filter: drop-shadow(0 0 6px var(--star)) } }
+@keyframes drift { 50% { transform: translateY(-5px) rotate(-8deg) } }
+@keyframes glint { 50% { transform: rotate(18deg) scale(1.1); filter:brightness(1.2) } }
+
+/* 纹样只出现在留白、侧栏与页脚。 */
+:root[data-palette="book"] { --pattern: url('/lantern/paper.svg') }
+:root[data-palette="tide"] { --pattern: url('/lantern/current.svg') }
+:root[data-palette="glass"] { --pattern: url('/lantern/prism.svg') }
+:root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
+  & .profile, & footer { position: relative }
+  & .profile::before, & .profile::after, & footer::after {
+    content: ''; pointer-events: none; position: absolute;
+    background: var(--pattern) center/contain no-repeat;
+    width: 22%; max-width: 72px; height: 54px; top: 12px; left: 3%;
+  }
+  & .profile::after { left: auto; right: 3%; transform: scaleX(-1) }
+  & footer::after { top: auto; bottom: 8px; left: 50%; transform: translateX(-50%); opacity: .38; height: 18px }
+  & .brand img, & .palettes button[aria-pressed=true]::before {
+    filter: drop-shadow(0 1px 3px color-mix(in srgb,var(--ornament) 35%,transparent));
+  }
+  & .filters h2::before { width: 1.05em; height: 1.05em }
+  & .note h3::before { width: 1em; height: 1em }
+  & .entry::before { max-width: 9px; left: 4px }
+  & .entry:hover { box-shadow: 0 5px 18px color-mix(in srgb,var(--ornament) 14%,transparent) }
+  & #tags { background-image: linear-gradient(125deg,color-mix(in srgb,var(--ornament) 8%,transparent),transparent 48%) }
+}
+[data-palette="glass"] .note::before { background: var(--pattern) center/contain no-repeat; transform:none; height:32px; top:-16px }
+@media (max-width:900px) {
+  .profile::before,.profile::after { display:none }
+}
+
+:root[data-palette="book"] { --trail:url('/lantern/book-trail.svg') }
+:root[data-palette="tide"] { --trail:url('/lantern/tide-trail.svg') }
+:root[data-palette="glass"] { --trail:url('/lantern/glass-trail.svg') }
+@media screen {
+  :root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
+    & footer {
+      background: var(--trail) left 5% center / 32px auto no-repeat,
+                  var(--trail) right 5% center / 32px auto no-repeat;
+    }
+    &::before, &::after {
+      content:""; position:fixed; top:0; bottom:0;
+      width:clamp(0px, max(4vw - 8px, 50vw - 608px), 86px);
+      pointer-events:none; z-index:-1; opacity:.4;
+      background:var(--trail) center 12vh / 100% auto repeat-y;
+    }
+    &::before { left: min(4vw,max(0px,25vw - 338px)) }
+    &::after { right:min(4vw,max(0px,25vw - 338px)); transform:scaleX(-1); background-position-y:35vh }
+  }
+}
+@media (max-width: 900px) {
+  :root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
+    &::before, &::after { display:none }
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-palette="book"] .profile:hover::before { animation: light-up 1.6s ease }
+  [data-palette="tide"] .profile:hover::before { animation: drift 2s ease }
+  [data-palette="glass"] .profile:hover::before { animation: glint 1.6s ease }
+  .palettes button:hover::before { animation: drift .7s ease }
+}
+/* 内页共用灯饰。保持正文、题图与阅读栏宽度独立。 */
+:root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
+  & :is(.archive, .exchange, .journal, .toc, .tile, .reading:has(.file), dialog.card) {
+    background-image: linear-gradient(117deg, color-mix(in srgb,var(--ornament) 7%,transparent),transparent 14rem);
+    background-size: 100% 74px;
+    background-repeat: no-repeat;
+  }
+  & :is(.shelf > .heading h1, .file, .journal h2) > svg:first-child { display:none }
+  & :is(.shelf > .heading h1, .file, .journal h2)::before {
+    content:""; display:inline-block; width:1.05em; height:1.05em;
+    background: var(--emblem) center/contain no-repeat; flex:none;
+  }
+  & .archive section h2::before {
+    content:""; display:inline-block; width:.36em; height:.78em; margin-right:.5em;
+    background:var(--ornament); border-radius:2px; clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+  }
+  & .toc summary, & .journal h3 { color:var(--link) }
+  & .toc a:hover, & dialog.card a:hover { background-color:var(--tint); border-radius:6px }
+  & .tile:hover, & .portrait { outline:1px solid color-mix(in srgb,var(--ornament) 54%,transparent); outline-offset:2px }
+  & .toc summary::after, & .ocean article > a:first-child::after {
+    content:""; display:inline-block; vertical-align:middle; width:34px; height:20px;
+    margin-inline-start:8px; background:var(--pattern) center/contain no-repeat;
+  }
+  & .ocean article, & article:has(.writing) {
+    background-image:linear-gradient(90deg,transparent,var(--ornament),transparent);
+    background-position:center top; background-size:70% 2px; background-repeat:no-repeat;
+  }
+  & .missing > img { display:none }
+  & .missing::before {
+    content:""; display:block; width:120px; height:135px; margin:0 auto 24px;
+    background:var(--emblem) center/contain no-repeat;
+  }
+}
+@media (min-width: 640px) {
+  :root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) .file::after {
+    content:""; margin-left:auto; width:58px; height:22px; background:var(--pattern) center/contain no-repeat;
+  }
+}
+/* 黑猫用 2×2 网格，小鱼和小璃共用 4×2 网格。 */
+:root[data-palette="book"] {
+  --sticker-sheet: url('/lantern/kitten-v3.webp');
+  --sticker-width: 200%;
+  --sticker-row: 100%;
+  --empty-x: 0%;
+  --search-x: 100%;
+}
+:root[data-palette="tide"] { --sticker-row: 0% }
+:root[data-palette="glass"] { --sticker-row: 100% }
+:root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) {
+  & :is(.blank,.no-posts) > svg:first-child { display:none }
+  & .blank::before, & .no-posts::before, & .search-miss::before, & .archive > h1::after,
+  & .shelf:not(:has(.blank)) .exchange > .heading::after, & .missing::before {
+    content:""; display:block; flex:none;
+    width:96px; aspect-ratio:1;
+    background: var(--sticker-sheet,url('/lantern/reactions.webp')) var(--sticker-col,var(--empty-x,66.6667%)) var(--sticker-row) / var(--sticker-width,400%) 200% no-repeat;
+    filter: url(#lantern-cutout);
+    pointer-events:none;
+  }
+  & .archive > h1::after { float:right; width:64px; --sticker-col:0% }
+  & .shelf:not(:has(.blank)) .exchange > .heading::after { width:54px; margin-left:auto; --sticker-col:0% }
+  & .no-posts::before, & .search-miss::before { margin:4px auto 12px }
+  & .search-miss { text-align:center; color:var(--muted); --sticker-col:var(--search-x,33.3333%) }
+  & .missing::before { width:152px; height:152px; --sticker-col:100% }
+}
+:root[data-palette="book"] :is(.search-miss,.archive > h1,.exchange > .heading) { --sticker-row:0% }
+@media (prefers-reduced-motion:no-preference) {
+  :root:is([data-palette="book"],[data-palette="tide"],[data-palette="glass"]) :is(.search-miss,.missing,.no-posts,.blank)::before {
+    animation: sticker-arrive .36s ease-out;
+  }
+}
+@keyframes sticker-arrive {
+  from { opacity:0; transform:translateY(5px) rotate(-5deg) }
+  to { opacity:1; transform:none }
+}
+@media print {
+  .archive > h1::after,.exchange > .heading::after,body::before,footer::before,footer::after { display:none!important }
+}

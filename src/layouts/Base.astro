@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import '../styles/special.css'
 import 'katex/dist/katex.min.css'
 import '../styles/writing.css'
 import Pet from '../features/Pet.svelte'
@@ -53,8 +54,10 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
         root.dataset.theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode
       }
       updateTheme()
+      const saved = localStorage.getItem('lanternPalette')
+      root.dataset.palette = ['book', 'tide', 'glass'].includes(saved) ? saved : 'plain'
       root.dataset.primary = primary
-      if (/^#[0-9a-f]{6}$/i.test(localStorage.brand || primary)) {
+      if (/^#[0-9a-f]{6}$/i.test(localStorage.brand || (!localStorage.lanternPalette && primary))) {
         root.dataset.custom = 'true'
         root.style.setProperty('--brand', localStorage.brand || primary)
       }
@@ -62,6 +65,15 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
     </script>
   </head>
   <body id="top">
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <filter id="lantern-cutout" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="1.5" intercept="-0.5" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
     <header>
       <div class="wrap bar flex items-center justify-between">
         <a href="/" class="brand flex items-center gap-2">
@@ -110,8 +122,14 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
     </header>
     <div id="colors" popover="auto" class="card">
       <div class="flex justify-between items-center">
-        <strong>主题颜色</strong>
+        <strong>主题</strong>
         <button id="reset-color">恢复默认</button>
+      </div>
+      <div class="palettes" role="group" aria-label="主题">
+        <button data-palette-id="plain">经典</button>
+        <button data-palette-id="book">书信灯</button>
+        <button data-palette-id="tide">鲸语灯</button>
+        <button data-palette-id="glass">琉璃星灯</button>
       </div>
       <div class="flex justify-between my-4">
         {[1, 2, 3, 4, 5, 6].map((slot) => (
@@ -123,7 +141,7 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
         ))}
       </div>
       <label class="flex justify-between items-center">
-        自定义 <output id="hex"></output>
+        强调色 <output id="hex"></output>
         <input type="color" id="color" aria-label="自定义颜色" />
       </label>
     </div>
@@ -184,6 +202,24 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
         localStorage.brand = value
         show(value)
       }
+      const palettes = document.querySelectorAll<HTMLButtonElement>('[data-palette-id]')
+      function selectPalette(id: string) {
+        root.dataset.palette = id
+        const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!
+        icon.dataset.original ||= icon.href
+        icon.href = id === 'plain' ? icon.dataset.original : '/lantern/' + id + '.svg'
+        palettes.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.paletteId === id)))
+        syncPicker()
+      }
+      selectPalette(root.dataset.palette || 'plain')
+      palettes.forEach(btn => btn.onclick = () => {
+        const id = btn.dataset.paletteId!
+        localStorage.setItem('lanternPalette', id)
+        localStorage.removeItem('brand')
+        delete root.dataset.custom
+        root.style.removeProperty('--brand')
+        selectPalette(id)
+      })
       picker.oninput = () => choose(picker.value)
       document
         .querySelectorAll<HTMLButtonElement>('[data-color]')
@@ -191,6 +227,8 @@ const current = site.nav.find(([p]) => p && url.pathname.startsWith('/' + p + '/
       document.querySelector('#reset-color')!.addEventListener('click', () => {
         delete root.dataset.custom
         root.style.removeProperty('--brand')
+        localStorage.removeItem('lanternPalette')
+        selectPalette('plain')
         if (root.dataset.primary) choose(root.dataset.primary)
         localStorage.removeItem('brand')
         syncPicker()

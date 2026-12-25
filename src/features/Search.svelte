@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
   let dialog: HTMLDialogElement, input: HTMLInputElement
+  const noMatches = '没有找到匹配的文章'
   let q = '',
     message = '',
     seq = 0
@@ -35,7 +36,7 @@
       const data = await res.json()
       if (id !== seq) return
       results = data
-      message = results.length ? '' : '没有找到匹配的文章'
+      message = results.length ? '' : noMatches
     } catch {
       if (id === seq) message = '暂时无法加载搜索索引，请刷新重试。'
     }
@@ -54,7 +55,7 @@
     />
     <button on:click={() => dialog.close()}>关闭</button>
   </div>
-  <p aria-live="polite">{message}</p>
+  <p aria-live="polite" class:search-miss={message === noMatches}>{message}</p>
   {#each results as row}<a href={row.url}>{row.title}</a>{/each}
 </dialog>
 
